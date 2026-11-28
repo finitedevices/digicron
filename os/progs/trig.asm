@@ -179,7 +179,7 @@ PROGS_ASIN
 	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
 	!word	PROGS_ASIN_INST		; PROG_H_IBASE
 	!word	PROGS_ASIN_DATA		; PROG_H_DBASE
-	!byte	$4C			; PROG_H_ICOUNT
+	!byte	$46			; PROG_H_ICOUNT
 	!byte	$10			; PROG_H_DCOUNT
 	!word	$0000
 
@@ -191,21 +191,19 @@ PROGS_ASIN_INST
 	; in use is less accurate near the asymptotes of ASIN(X).
 
 	!byte	PROG_OP_DUP,	$00	; Keep original input on stack
+	!byte	PROG_OP_ABS,	$00	; Compute using absolute value of input
 	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_ABS,	$00	; Get absolute value of input
-	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_PUSH,	$0B
 	!byte	PROG_OP_EQU,	$00	; If |X| = 1
-	!byte	PROG_OP_GOIF,	$14	; Then compute identity approximation
+	!byte	PROG_OP_GOIF,	$12	; Then compute identity approximation
 	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_ABS,	$00	; Get absolute value of input
 	!byte	PROG_OP_PUSH,	$0D
 	!byte	PROG_OP_LTN,	$00	; If |X| < 1 / SQRT(2)
-	!byte	PROG_OP_GOIF,	$1A	; Then compute regular approximation
+	!byte	PROG_OP_GOIF,	$18	; Then compute regular approximation
 	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_ABS,	$00	; Get absolute value of input
-	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_PUSH,	$0B
 	!byte	PROG_OP_LTN,	$00	; If |X| < 1
-	!byte	PROG_OP_GOIF,	$14	; Then compute identity approximation
+	!byte	PROG_OP_GOIF,	$12	; Then compute identity approximation
 
 	; If the input falls outside the domain of [-1, 1], then return NaN.
 
@@ -218,35 +216,33 @@ PROGS_ASIN_INST
 	; ASIN(X) = (PI / 2) - ASIN(SQRT(1 - (X ^ 2))) (where X >= 0) or
 	; ASIN(X) = ASIN(SQRT(1 - (X ^ 2))) - (PI / 2) (where X < 0). The
 	; subtraction to or from PI / 2 is performed towards the end of this
-	; program after the Taylor series approximation has been computed.
+	; program after the Chebyshev approximation has been computed.
 
 	!byte	PROG_OP_DUP,	$00	; Square input
 	!byte	PROG_OP_MUL,	$00
-	!byte	PROG_OP_PUSH,	$00	; Push 1
+	!byte	PROG_OP_PUSH,	$0B	; Push 1
 	!byte	PROG_OP_SWAP,	$00	; Swap 1 with squared input
 	!byte	PROG_OP_SUB,	$00	; Compute 1 - (input ^ 2)
 	!byte	PROG_OP_CALL,	$0E	; Call square root function
 
-	; Local n holds the input (range-reduced as appropriate), used to
-	; compute terms involving X. We also pre-compute X ^ 2 and store this
-	; as local x, since each subsequent term of the Taylor series
-	; approximation is multiplied by X ^ 2.
+	; Local n holds the value for the current power of X (range-reduced as
+	; appropriate) in the Chebyshev polynomial used for appoximation. We
+	; also store the first power of X in local x, since each subsequent term
+	; of the Chebyshev polynomial approximation is multiplied by X.
 
 	!byte	PROG_OP_DUP,	$00
 	!byte	PROG_OP_SET,	'n'	; Store input into n
-	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_MUL,	$00	; Multiply input by itself to square
-	!byte	PROG_OP_SET,	'x'	; Store squared input into x
+	!byte	PROG_OP_SET,	'x'	; Also store into x
 
 	!byte	PROG_OP_PUSH,	$0A	; Use i as count of iterations remaining
 	!byte	PROG_OP_SET,	'i'
 
-	; The next step is to push the pre-computed coefficient denominators for
-	; the Taylor series approximation of ASIN(X) onto the stack. Each
-	; subsequent term pops the next denominator from the stack.
+	; The next step is to push the pre-computed coefficients for the
+	; Chebyshev polynomial approximation of ASIN(X) onto the stack. Each
+	; subsequent term pops the next coefficient from the stack.
 
-	!byte	PROG_OP_PUSH,	$09	; Push denominators for ASIN(X) Taylor
-	!byte	PROG_OP_PUSH,	$08	; series
+	!byte	PROG_OP_PUSH,	$09	; Push coefficients for ASIN(X)
+	!byte	PROG_OP_PUSH,	$08	; Chebyshev polynomial
 	!byte	PROG_OP_PUSH,	$07
 	!byte	PROG_OP_PUSH,	$06
 	!byte	PROG_OP_PUSH,	$05
@@ -254,40 +250,37 @@ PROGS_ASIN_INST
 	!byte	PROG_OP_PUSH,	$03
 	!byte	PROG_OP_PUSH,	$02
 	!byte	PROG_OP_PUSH,	$01
-	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_PUSH,	$00	; Push starting value of 0
 
-	!byte	PROG_OP_PUSH,	$0B	; Push starting value of 0
+	; Now we multiply the current value of n (X to the relevant power in the
+	; Chebyshev polynomial) by the current coefficient.
 
-	; Now we divide the current value of n (X to the relevant power in the
-	; Taylor series) by the current denominator.
-
-	!byte	PROG_OP_SWAP,	$00	; Swap result with denominator to use
+	!byte	PROG_OP_SWAP,	$00	; Swap result with coefficient to use
 	!byte	PROG_OP_GET,	'n'	; Get current numerator
-	!byte	PROG_OP_SWAP,	$00	; Swap to divide numerator by denom
-	!byte	PROG_OP_DIV,	$00
+	!byte	PROG_OP_MUL,	$00
 	!byte	PROG_OP_ADD,	$00	; Add to result
 
-	; Then we update n by multiplying it by local x (which is X ^ 2). This
-	; means that each subseqeunt term has increasing powers (X ^ 3, X ^ 5,
-	; X ^ 7, X ^ 11 ...)
+	; Then we update n by multiplying it by local x (which is input X). This
+	; means that each subsequent term has increasing powers (X, X ^ 2,
+	; X ^ 3, X ^ 4 ...)
 
 	!byte	PROG_OP_GET,	'n'	; Get current numerator
 	!byte	PROG_OP_GET,	'x'	; Get input as squared factor
-	!byte	PROG_OP_MUL,	$00	; Multiply to increment power by 2
+	!byte	PROG_OP_MUL,	$00	; Multiply to increment power
 	!byte	PROG_OP_SET,	'n'	; Store back as current numerator
 
 	!byte	PROG_OP_GET,	'i'	; Decrement iteration count
-	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_PUSH,	$0B
 	!byte	PROG_OP_SUB,	$00
 	!byte	PROG_OP_DUP,	$00
 	!byte	PROG_OP_SET,	'i'
 
-	!byte	PROG_OP_GOIF,	$2C	; If nonzero then process next term
+	!byte	PROG_OP_GOIF,	$27	; If nonzero then process next term
 
-	; Once the Taylor series approximation is computed, then we need to
-	; determine whether to apply the subtraction to or from PI / 2 as part
-	; of range reduction. We do this by checking if the original input
-	; indeed fell in the range that requires range reduction again.
+	; Once the Chebyshev approximation is computed, then we need to
+	; determine whether to apply the subtraction of PI / 2 as part of range
+	; reduction. We do this by checking if the original input indeed fell in
+	; the range that requires range reduction again.
 
 	!byte	PROG_OP_SWAP,	$00	; Get original input
 	!byte	PROG_OP_DUP,	$00
@@ -295,34 +288,37 @@ PROGS_ASIN_INST
 	!byte	PROG_OP_ABS,	$00	; Get absolute value of input
 	!byte	PROG_OP_PUSH,	$0D
 	!byte	PROG_OP_LTN,	$00	; If |X| < 1 / SQRT(2)
-	!byte	PROG_OP_GOIF,	$FF	; Then return as is
-
-	!byte	PROG_OP_GET,	'n'	; Get original input
-	!byte	PROG_OP_PUSH,	$0B	; Push 0
-	!byte	PROG_OP_LTN,	$00	; If original input is negative
-	!byte	PROG_OP_GOIF,	$4A	; Then use negative identity
+	!byte	PROG_OP_GOIF,	$3F	; Then return non range reduced
 
 	!byte	PROG_OP_PUSH,	$0F	; Push PI / 2
 	!byte	PROG_OP_SWAP,	$00	; Swap PI / 2 with result
 	!byte	PROG_OP_SUB,	$00	; Subtract result from PI / 2
-	!byte	PROG_OP_RETURN,	$00
 
-	!byte	PROG_OP_PUSH,	$0F	; Push PI / 2
-	!byte	PROG_OP_SUB,	$00	; Sub PI / 2 from result (to make -ve)
+	; Finally, we negate the result if required to match the sign of the
+	; original input.
+
+	!byte	PROG_OP_GET,	'n'	; Get original input
+	!byte	PROG_OP_PUSH,	$00	; Push 0
+	!byte	PROG_OP_GEQ,	$00	; If original input is positive
+	!byte	PROG_OP_GOIF,	$FF	; Then return as is
+
+	!byte	PROG_OP_PUSH,	$00	; Push 0
+	!byte	PROG_OP_SWAP,	$00	; Swap result with 0
+	!byte	PROG_OP_SUB,	$00	; Subtract to make result negative
 
 PROGS_ASIN_DATA
-	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
-	!byte	$60, $00, $00, $00, $00, $00, $00, $00		; 6
-	!byte	$13, $33, $33, $33, $33, $33, $01, $00		; 40 / 3
-	!byte	$22, $40, $00, $00, $00, $00, $01, $00		; 112 / 5
-	!byte	$32, $91, $42, $85, $71, $43, $01, $00		; 1152 / 35
-	!byte	$44, $69, $84, $12, $69, $84, $01, $00		; 2816 / 63
-	!byte	$57, $62, $77, $05, $62, $77, $01, $00		; 13312 / 231
-	!byte	$71, $60, $83, $91, $60, $84, $01, $00		; 10240 / 143
-	!byte	$86, $56, $65, $88, $96, $66, $01, $00		; 557056 / 6435
-	!byte	$86, $56, $65, $88, $96, $66, $01, $00		; 1.25E6 / 12155
-	!byte	$10, $00, $00, $00, $00, $00, $01, $00		; 10
 	!byte	$00, $00, $00, $00, $00, $00, $00, $00		; 0
+        !byte   $10, $00, $01, $75, $56, $57, $00, $00          ; 1.0000176
+        !byte   $80, $59, $52, $73, $89, $77, $04, FLOAT_S_MNEG | FLOAT_S_ENEG
+        !byte   $18, $08, $09, $66, $11, $24, $01, FLOAT_S_ENEG ; 0.18080966
+        !byte   $12, $38, $51, $31, $14, $05, $01, FLOAT_S_MNEG | FLOAT_S_ENEG
+        !byte   $68, $39, $45, $93, $02, $01, $01, FLOAT_S_ENEG ; 0.68394593
+        !byte   $17, $64, $47, $34, $08, $36, $00, FLOAT_S_MNEG ; -1.7644734
+        !byte   $30, $48, $80, $44, $94, $83, $00, $00          ; 3.0488045
+        !byte   $28, $02, $53, $06, $59, $63, $00, FLOAT_S_MNEG ; -2.8025307
+        !byte   $11, $55, $16, $66, $62, $99, $00, $00          ; 1.1551667
+	!byte	$90, $00, $00, $00, $00, $00, $00, $00		; 9
+	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
 	!byte	$00, $00, $00, $00, $00, $00, $00, FLOAT_S_NAN	; NaN
 	!byte	$70, $71, $06, $78, $11, $87, $01, FLOAT_S_ENEG	; 1 / SQRT(2)
 	!raw	"SQRT", 0, 0, 0, 0

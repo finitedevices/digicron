@@ -25,17 +25,6 @@ comp.lang.c (Usenet). 27 April.
 https://groups.google.com/g/comp.lang.c/c/IvROHSayPEM/m/fQ7B2J5wn10J<br>
 Accessed 12 July 2026.
 
-Sloane, N. J. A. 1991. _Denominators of Taylor series expansion of arcsin(x).
-Also arises from arccos(x), arccsc(x), arcsec(x), arcsinh(x)_ (OEIS).
-A002595.<br>
-https://oeis.org/A002595<br>
-Accessed 20 November 2026.
-
-Sloane, N. J. A. 2000. _Numerators of Taylor series expansion of arcsin(x). Also
-arises from arccos(x), arccsc(x), arcsec(x), arcsinh(x)_ (OEIS). A055786.<br>
-https://oeis.org/A055786<br>
-Accessed 20 November 2026.
-
 Wolfram Research. n.d. _Maclaurin Series_.<br>
 https://mathworld.wolfram.com/MaclaurinSeries.html<br>
 Accessed 13 November 2026.
