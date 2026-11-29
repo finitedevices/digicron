@@ -1,12 +1,34 @@
+import sys
 import mpmath as mp
 import re
 
 mp.mp.dps = 12
 
+if len(sys.argv) < 2:
+    print("Please provide function to use as argument")
+
+    sys.exit(1)
+
+match sys.argv[1]:
+    case "cos":
+        function = mp.cos
+        function_range = (mp.mpf(0), mp.pi)
+        terms = 9
+
+    case "asin":
+        function = mp.asin
+        function_range = (mp.mpf(0), mp.mpf(1) / mp.sqrt(2))
+        terms = 10
+
+    case _:
+        print("Unknown function:", sys.argv[1])
+
+        sys.exit(1)
+
 coeffs, error = mp.chebyfit(
-    mp.asin,
-    (mp.mpf(0), mp.mpf(1) / mp.sqrt(2)),
-    10,
+    function,
+    function_range,
+    terms,
     error=True
 )
 
