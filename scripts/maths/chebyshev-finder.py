@@ -10,6 +10,11 @@ if len(sys.argv) < 2:
     sys.exit(1)
 
 match sys.argv[1]:
+    case "ln":
+        function = mp.ln
+        function_range = (mp.mpf(1) / mp.sqrt(2), mp.sqrt(2))
+        terms = 8
+
     case "cos":
         function = mp.cos
         function_range = (mp.mpf(0), mp.pi)
