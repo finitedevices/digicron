@@ -1733,6 +1733,7 @@ float_leq
 ; INPUT:	FP0 = Value of first float to compare
 ;		FP1 = Value of second float to compare
 ; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		C = Set if either value is NaN (resulting in guaranteed false)
 ;		A, X, Y, GP0-2, FP0, FP1 = Trashed
 float_gtn
 	jsr	float_leq		; Check if less than or equal
