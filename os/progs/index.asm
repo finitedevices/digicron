@@ -14,6 +14,9 @@ PROGS_POW_IDX
 PROGS_SQRT_IDX
 	!raw	"SQRT", 0, 0, 0, 0
 	!word	PROGS_SQRT
+PROGS_LN_IDX
+	!raw	"LN", 0, 0, 0, 0, 0, 0
+	!word	PROGS_LN
 PROGS_FLOOR_IDX
 	!raw	"FLOOR", 0, 0, 0
 	!word	PROGS_FLOOR

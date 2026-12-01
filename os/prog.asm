@@ -37,18 +37,22 @@ PROG_OPCODES
 	!word	_prog_equ
 	PROG_OP_LTN	= $10
 	!word	_prog_ltn
-	PROG_OP_GEQ	= $11
+	PROG_OP_LEQ	= $11
+	!word	_prog_leq
+	PROG_OP_GTN	= $12
+	!word	_prog_gtn
+	PROG_OP_GEQ	= $13
 	!word	_prog_geq
-	PROG_OP_FLOOR	= $12
+	PROG_OP_FLOOR	= $14
 	!word	_prog_floor
-	PROG_OP_ABS	= $13
+	PROG_OP_ABS	= $15
 	!word	_prog_abs
-	PROG_OP_FSPLIT	= $14
+	PROG_OP_FSPLIT	= $16
 	!word	_prog_fsplit
-	PROG_OP_FJOIN	= $15
+	PROG_OP_FJOIN	= $17
 	!word	_prog_fjoin
 
-PROG_N_OPCODES	= $16			; Number of opcodes defined in table
+PROG_N_OPCODES	= $18			; Number of opcodes defined in table
 
 PROG_VAL_SIZE	= FLOAT_SIZE		; Size of values on value stack
 PROG_E_SIZE	= $20			; Size of execution context frame
@@ -665,6 +669,28 @@ _prog_ltn
 	lda	#<float_ltn		; Load address of equality check routine
 	sta	GP2
 	lda	#>float_ltn
+	sta	GP2 + 1
+
+	jsr	prog_floatbinop		; Perform binary operation
+
+	rts				; Return with exit status already set
+
+!zone	_prog_leq
+_prog_leq
+	lda	#<float_leq		; Load address of equality check routine
+	sta	GP2
+	lda	#>float_leq
+	sta	GP2 + 1
+
+	jsr	prog_floatbinop		; Perform binary operation
+
+	rts				; Return with exit status already set
+
+!zone	_prog_gtn
+_prog_gtn
+	lda	#<float_gtn		; Load address of equality check routine
+	sta	GP2
+	lda	#>float_gtn
 	sta	GP2 + 1
 
 	jsr	prog_floatbinop		; Perform binary operation

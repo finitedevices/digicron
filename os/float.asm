@@ -1697,6 +1697,46 @@ float_ltn
 
 	rts
 
+!zone	float_leq
+; Check whether FP0 is less than or equal to FP1 and store the a Boolean true
+; (1) or false (0) value in FP2.
+; INPUT:	FP0 = Value of first float to compare
+;		FP1 = Value of second float to compare
+; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		A, X, Y, GP0-2, FP0, FP1 = Trashed
+float_leq
+	lda	#<FP0			; Load address of first float in GP0
+	sta	GP0
+	lda	#>FP0
+	sta	GP0 + 1
+
+	lda	#<FP1			; Load address of second float in GP1
+	sta	GP1
+	lda	#>FP1
+	sta	GP1 + 1
+
+	jsr	float_swap		; Swap both floats
+
+	jsr	float_geq		; Check if greater than or equal
+
+	rts
+
+!zone	float_gtn
+; Check whether FP0 is strictly greater than FP1 and store the a Boolean true
+; (1) or false (0) value in FP2.
+; INPUT:	FP0 = Value of first float to compare
+;		FP1 = Value of second float to compare
+; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		A, X, Y, GP0-2, FP0, FP1 = Trashed
+float_gtn
+	jsr	float_leq		; Check if less than or equal
+
+	lda	FP2			; Invert first digit of FP2 mantissa to
+	eor	#$10			; invert Boolean result
+	sta	FP2
+
+	rts
+
 !zone	float_geq
 ; Check whether FP0 is greater than or equal to FP1 and store the a Boolean true
 ; (1) or false (0) value in FP2.

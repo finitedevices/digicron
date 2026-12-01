@@ -1,0 +1,142 @@
+; BUILT-IN LOGARITHM PROGRAMS
+; Functions for computing logarithms of values in any base.
+
+PROGS_LN
+	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
+	!word	PROGS_LN_INST		; PROG_H_IBASE
+	!word	PROGS_LN_DATA		; PROG_H_DBASE
+	!byte	$48			; PROG_H_ICOUNT
+	!byte	$09			; PROG_H_DCOUNT
+	!word	$0000
+
+PROGS_LN_INST
+	; The first step is to determine whether the input is within the domain
+	; of the logarithm function (which is X > 0).
+
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_PUSH,	$00	; Push 0
+	!byte	PROG_OP_GTN,	$00
+	!byte	PROG_OP_GOIF,	$07	; If X > 0, then continue
+
+	!byte	PROG_OP_POP,	$00	; Otherwise return NaN
+	!byte	PROG_OP_PUSH,	$06
+	!byte	PROG_OP_RETURN,	$00
+
+	; The next step is to reduce the range of the input (X), since the
+	; approximation for LN(X) is the most accurate in the range
+	; [1 / SQRT(2), SQRT(2)]. This is achieved by repeatedly multiplying or
+	; dividing by 2 until it is within the range, with local k incremented
+	; or decremented such that the in-range result multiplied by 2 ^ k is
+	; equal to the original input.
+
+	!byte	PROG_OP_PUSH,	$00	; Initialise local k to be 0
+	!byte	PROG_OP_SET,	'k'
+
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_PUSH,	$04	; If current value < 1 / SQRT(2), then
+	!byte	PROG_OP_GEQ,	$00	; multiply to get in range
+	!byte	PROG_OP_GOIF,	$14
+
+	!byte	PROG_OP_PUSH,	$02	; Multiply current value by 2
+	!byte	PROG_OP_MUL,	$00
+
+	!byte	PROG_OP_GET,	'k'	; Decrement local k by 1
+	!byte	PROG_OP_PUSH,	$01
+	!byte	PROG_OP_SUB,	$00
+	!byte	PROG_OP_SET,	'k'
+
+	!byte	PROG_OP_GOTO,	$09
+
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_PUSH,	$05	; If current value > SQRT(2), then
+	!byte	PROG_OP_LEQ,	$00	; divide to get in range
+	!byte	PROG_OP_GOIF,	$1F
+
+	!byte	PROG_OP_PUSH,	$02	; Divide current value by 2
+	!byte	PROG_OP_DIV,	$00
+
+	!byte	PROG_OP_GET,	'k'	; Increment local k by 1
+	!byte	PROG_OP_PUSH,	$01
+	!byte	PROG_OP_ADD,	$00
+	!byte	PROG_OP_SET,	'k'
+
+	!byte	PROG_OP_GOTO,	$14
+
+	; Now that the range is reduced, we can use the fact that
+	; LN(X) = LN(reduced input) + (k * LN(2)) to evaluate the final result.
+	; We can push k * LN(2) now, add it to the Taylor series approximation
+	; result later, and free up local k for use with the approximation
+	; process.
+
+	!byte	PROG_OP_GET,	'k'	; Multiply local k by LN(2)
+	!byte	PROG_OP_PUSH,	$07
+	!byte	PROG_OP_MUL,	$00
+	!byte	PROG_OP_SWAP,	$00	; Swap so range-reduced input is on top
+
+	; Next, we will use the Taylor series approximation of ATANH(X) combined
+	; with the identity LN(X) = 2 * ATANH((X - 1) / (X + 1)). The series in
+	; use is
+	; ATANH(X) = X + ((X ^ 3) / 3) + ((X ^ 5) / 5) + ((X ^ 7) / 7) + ...,
+	; which can be used as a LN approximation where z = (X - 1) / (X + 1),
+	; and LN(X) = 2 * ATANH(z).
+
+	!byte	PROG_OP_DUP,	$00	; Duplicate since X is used twice
+	!byte	PROG_OP_PUSH,	$01	; Push 1
+	!byte	PROG_OP_SUB,	$00	; Subtract 1 from X
+	!byte	PROG_OP_SWAP,	$00	; Swap to get X again
+	!byte	PROG_OP_PUSH,	$01	; Push 1
+	!byte	PROG_OP_ADD,	$00	; Add 1 to X
+	!byte	PROG_OP_DIV,	$00	; Divide X - 1 by X + 1
+
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_MUL,	$00	; Multiply z by itself to square
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_SET,	'z'	; Store as local z
+	!byte	PROG_OP_MUL,	$00	; Multiply again to get z ^ 3
+	!byte	PROG_OP_SET,	'n'	; Store as local n (current numerator)
+
+	!byte	PROG_OP_PUSH,	$03	; Push 3
+	!byte	PROG_OP_SET,	'k'	; Store as local k (current denominator)
+
+	!byte	PROG_OP_GET,	'n'	; Get current numerator
+	!byte	PROG_OP_GET,	'k'	; Get current denominator
+	!byte	PROG_OP_DIV,	$00	; Divide numerator by denominator
+	!byte	PROG_OP_ADD,	$00	; Add to result
+
+	!byte	PROG_OP_GET,	'k'	; Increment local k (denominator) by 2
+	!byte	PROG_OP_PUSH,	$02
+	!byte	PROG_OP_ADD,	$00
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_SET,	'k'
+
+	!byte	PROG_OP_PUSH,	$08	; If k > 11, then finish approximation
+	!byte	PROG_OP_GTN,	$00
+	!byte	PROG_OP_GOIF,	$45
+
+	!byte	PROG_OP_GET,	'n'	; Get current numerator
+	!byte	PROG_OP_GET,	'z'	; Get z as squared factor
+	!byte	PROG_OP_MUL,	$00	; Multiply to increment power by 2
+	!byte	PROG_OP_SET,	'n'	; Store back as current numerator
+
+	!byte	PROG_OP_GOTO,	$34
+
+	; Finally, we need to multiply the result by 2 and add on the
+	; previously-computed k * LN(2).
+
+	!byte	PROG_OP_PUSH,	$02	; Multiply result by 2, since
+	!byte	PROG_OP_MUL,	$00	; LN(X) = 2 * ATANH(z)
+
+	!byte	PROG_OP_ADD,	$00	; Add k * LN(2) from stack
+
+PROGS_LN_DATA
+	!byte	$00, $00, $00, $00, $00, $00, $00, $00		; 0
+	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
+	!byte	$20, $00, $00, $00, $00, $00, $00, $00		; 2
+	!byte	$30, $00, $00, $00, $00, $00, $00, $00		; 3
+	!byte	$70, $71, $06, $78, $11, $87, $01, $00		; 1 / SQRT(2)
+	!byte	$14, $14, $21, $35, $62, $37, $00, $00		; SQRT(2)
+	!byte	$00, $00, $00, $00, $00, $00, $00, FLOAT_S_NAN	; NaN
+	!byte	$69, $31, $47, $18, $05, $60, $01, FLOAT_S_ENEG	; LN(2)
+	!byte	$11, $00, $00, $00, $00, $00, $01, $00		; 11

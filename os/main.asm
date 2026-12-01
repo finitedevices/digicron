@@ -40,6 +40,7 @@ boot
 !source "os/progs/index.asm"
 !source "os/progs/power.asm"
 !source "os/progs/root.asm"
+!source "os/progs/log.asm"
 !source "os/progs/round.asm"
 !source "os/progs/trig.asm"
 !source "os/font.asm"
