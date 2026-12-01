@@ -1687,14 +1687,19 @@ float_equ
 ; INPUT:	FP0 = Value of first float to compare
 ;		FP1 = Value of second float to compare
 ; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		C = Set if either value is NaN (resulting in guaranteed false)
 ;		A, X, Y, GP0-2, FP0, FP1 = Trashed
 float_ltn
 	jsr	float_geq		; Check if greater than or equal
+	bcs	.done			; If either is NaN then return false
 
 	lda	FP2			; Invert first digit of FP2 mantissa to
 	eor	#$10			; invert Boolean result
 	sta	FP2
 
+	clc
+
+.done
 	rts
 
 !zone	float_leq
@@ -1703,6 +1708,7 @@ float_ltn
 ; INPUT:	FP0 = Value of first float to compare
 ;		FP1 = Value of second float to compare
 ; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		C = Set if either value is NaN (resulting in guaranteed false)
 ;		A, X, Y, GP0-2, FP0, FP1 = Trashed
 float_leq
 	lda	#<FP0			; Load address of first float in GP0
@@ -1730,11 +1736,15 @@ float_leq
 ;		A, X, Y, GP0-2, FP0, FP1 = Trashed
 float_gtn
 	jsr	float_leq		; Check if less than or equal
+	bcs	.done			; If either is NaN then return false
 
 	lda	FP2			; Invert first digit of FP2 mantissa to
 	eor	#$10			; invert Boolean result
 	sta	FP2
 
+	clc
+
+.done
 	rts
 
 !zone	float_geq
@@ -1743,6 +1753,7 @@ float_gtn
 ; INPUT:	FP0 = Value of first float to compare
 ;		FP1 = Value of second float to compare
 ; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		C = Set if either value is NaN (resulting in guaranteed false)
 ;		A, X, Y, GP0-2, FP0, FP1 = Trashed
 float_geq
 	jsr	float_sub		; Subtract FP1 from FP0
@@ -1754,7 +1765,7 @@ float_geq
 
 	lda	FP2 + FLOAT_S		; Get result float states bit field
 	and	#FLOAT_S_NAN		; Mask to get NaN flag
-	bne	.false			; If set, then return false
+	bne	.nan			; If set, then return false with C set
 
 	lda	FP2 + FLOAT_S		; Get result float states bit field
 	and	#FLOAT_S_MNEG		; Mask to get negative mantissa flag
@@ -1765,11 +1776,19 @@ float_geq
 	lda	#$10			; Set first digit of FP2 mantissa to 1
 	sta	FP2			; to indicate true
 
+	clc
 	rts
 
 .false
 	jsr	float_zero		; Set result float to zero (false)
 
+	clc
+	rts
+
+.nan
+	jsr	float_zero		; Set result float to zero (false)
+
+	sec
 	rts
 
 !zone	float_floorint
