@@ -1,6 +1,23 @@
 ; BUILT-IN LOGARITHM PROGRAMS
 ; Functions for computing logarithms of values in any base.
 
+PROGS_LOG
+	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
+	!word	PROGS_LOG_INST		; PROG_H_IBASE
+	!word	PROGS_LOG_DATA		; PROG_H_DBASE
+	!byte	$03			; PROG_H_ICOUNT
+	!byte	$02			; PROG_H_DCOUNT
+	!word	$0000
+
+PROGS_LOG_INST
+	!byte	PROG_OP_CALL,	$00	; Compute LN(X)
+	!byte	PROG_OP_PUSH,	$01	; Divide by LN(10)
+	!byte	PROG_OP_DIV,	$00
+
+PROGS_LOG_DATA
+	!raw	"LN", 0, 0, 0, 0, 0, 0
+	!byte	$23, $02, $58, $50, $92, $99, $00, $00		; LN(10)
+
 PROGS_LN
 	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
 	!word	PROGS_LN_INST		; PROG_H_IBASE
@@ -161,21 +178,4 @@ PROGS_LN_DATA
 	!byte	$00, $00, $00, $00, $00, $00, $00, FLOAT_S_INF	; Inf
 	!byte	$69, $31, $47, $18, $05, $60, $01, FLOAT_S_ENEG	; LN(2)
 	!byte	$11, $00, $00, $00, $00, $00, $01, $00		; 11
-	!byte	$23, $02, $58, $50, $92, $99, $00, $00		; LN(10)
-
-PROGS_LOG
-	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
-	!word	PROGS_LOG_INST		; PROG_H_IBASE
-	!word	PROGS_LOG_DATA		; PROG_H_DBASE
-	!byte	$03			; PROG_H_ICOUNT
-	!byte	$02			; PROG_H_DCOUNT
-	!word	$0000
-
-PROGS_LOG_INST
-	!byte	PROG_OP_CALL,	$00	; Compute LN(X)
-	!byte	PROG_OP_PUSH,	$01	; Divide by LN(10)
-	!byte	PROG_OP_DIV,	$00
-
-PROGS_LOG_DATA
-	!raw	"LN", 0, 0, 0, 0, 0, 0
 	!byte	$23, $02, $58, $50, $92, $99, $00, $00		; LN(10)
