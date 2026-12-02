@@ -43,7 +43,7 @@ PROGS_POW
 PROGS_POW_INST
 	!byte	PROG_OP_DUP,	$00
 	!byte	PROG_OP_GOIF,	$05
-	!byte	PROG_OP_POP,	$00
+	!byte	PROG_OP_DROP,	$00
 	!byte	PROG_OP_PUSH,	$00
 	!byte	PROG_OP_RETURN, $00
 	!byte	PROG_OP_SET,	'x'

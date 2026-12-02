@@ -9,8 +9,8 @@ PROG_OPCODES
 	!word	_prog_return
 	PROG_OP_PUSH	= $02
 	!word	_prog_push
-	PROG_OP_POP	= $03
-	!word	_prog_pop
+	PROG_OP_DROP	= $03
+	!word	_prog_drop
 	PROG_OP_DUP	= $04
 	!word	_prog_dup
 	PROG_OP_SWAP	= $05
@@ -268,8 +268,8 @@ _prog_push
 	sec
 	rts
 
-!zone	_prog_pop
-_prog_pop
+!zone	_prog_drop
+_prog_drop
 	stz	GP1			; Clear destination address to indicate
 	stz	GP1 + 1			; no copying needed
 

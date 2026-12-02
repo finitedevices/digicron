@@ -86,7 +86,7 @@ PROGS_SQRT_INST
 
 	!byte	PROG_OP_RETURN,	$00	; Return result float
 
-	!byte	PROG_OP_POP,	$00
+	!byte	PROG_OP_DROP,	$00
 	!byte	PROG_OP_PUSH,	$09	; Push NaN for negative mantissa input
 
 PROGS_SQRT_DATA

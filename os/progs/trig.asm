@@ -127,11 +127,11 @@ PROGS_COS_INST
 	!byte	PROG_OP_GEQ,	$00	; If result >= -1
 	!byte	PROG_OP_GOIF,	$FF	; Then return result
 
-	!byte	PROG_OP_POP,	$00	; Otherwise bound result to -1
+	!byte	PROG_OP_DROP,	$00	; Otherwise bound result to -1
 	!byte	PROG_OP_PUSH,	$0C
 	!byte	PROG_OP_RETURN,	$00
 
-	!byte	PROG_OP_POP,	$00	; Otherwise bound result to 0
+	!byte	PROG_OP_DROP,	$00	; Otherwise bound result to 0
 	!byte	PROG_OP_PUSH,	$0E
 
 PROGS_COS_DATA
@@ -207,8 +207,8 @@ PROGS_ASIN_INST
 
 	; If the input falls outside the domain of [-1, 1], then return NaN.
 
-	!byte	PROG_OP_POP,	$00
-	!byte	PROG_OP_POP,	$00
+	!byte	PROG_OP_DROP,	$00
+	!byte	PROG_OP_DROP,	$00
 	!byte	PROG_OP_PUSH,	$0C	; Return NaN instead (outside of domain
 	!byte	PROG_OP_RETURN, $00	; [-1, 1])
 

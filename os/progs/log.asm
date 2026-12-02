@@ -23,7 +23,7 @@ PROGS_LN_INST
 	!byte	PROG_OP_GTN,	$00
 	!byte	PROG_OP_GOIF,	$0B	; If X > 0, then continue
 
-	!byte	PROG_OP_POP,	$00	; Otherwise return NaN
+	!byte	PROG_OP_DROP,	$00	; Otherwise return NaN
 	!byte	PROG_OP_PUSH,	$06
 	!byte	PROG_OP_RETURN,	$00
 
