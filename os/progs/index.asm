@@ -12,7 +12,7 @@ PROGS_POW_IDX
 	!raw	"B^X", 0, 0, 0, 0, 0
 	!word	PROGS_POW
 PROGS_SQRT_IDX
-	!raw	"SQRT", 0, 0, 0, 0
+	!raw	'R' | $80, "X", 0, 0, 0, 0, 0, 0
 	!word	PROGS_SQRT
 PROGS_LOG_IDX
 	!raw	"LOG", 0, 0, 0, 0, 0
