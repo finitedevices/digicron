@@ -42,6 +42,7 @@ CALC_FUNC_MENU
 	!word	PROGS_POW2_IDX, $0000
 	!word	PROGS_POW3_IDX, $0000
 	!word	PROGS_POW_IDX, calc_powop
+	!word	PROGS_EXP_IDX, $0000
 	!word	PROGS_SQRT_IDX, $0000
 	!word	PROGS_LOG_IDX, $0000
 	!word	PROGS_LN_IDX, $0000
@@ -59,6 +60,7 @@ CALC_FUNCS
 	!word	PROGS_POW2
 	!word	PROGS_POW3
 	!word	PROGS_POW
+	!word	PROGS_EXP
 	!word	PROGS_SQRT
 	!word	PROGS_LOG
 	!word	PROGS_LN

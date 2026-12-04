@@ -365,7 +365,7 @@ float_decexp
 	sec
 	rts
 
-!zone	float_round
+!zone	float_fix
 ; Round the float in FP0 to a specified number of digits.
 ; INPUT:	A = Number of digits to round to
 ;		FP0 = Value of float to round
@@ -375,14 +375,18 @@ float_decexp
 ; VARIABLES:	GP0 = Saved number of digits to round to (LSB) and current digit
 ;		index to inspect (MSB)
 ;		GP1 = Previous digit value (LSB) and stored digit value (MSB)
-float_round
+float_fix
 	sta	GP0			; Save number of digits in GP0 LSB
 	sta	GP0 + 1			; Also store as current digit idx in MSB
+
+	cmp	#FLOAT_E * 2		; If rounding to 12 or more digits,
+	bcs	.cancel			; then don't do anything
 
 	lda	FP0 + FLOAT_S		; Check if value is infinity or NaN
 	and	#FLOAT_S_INF | FLOAT_S_NAN
 	beq	.round			; If not then round value
 
+.cancel
 	clc
 	rts
 
@@ -1792,12 +1796,66 @@ float_geq
 	sec
 	rts
 
-!zone	float_floorint
+!zone	float_round
+; Round the float in FP0 to the nearest integer.
+; INPUT:	FP0 = Value of float to round
+; OUTPUT:	FP0 = Value of rounded float
+;		A, X, Y, GP0, GP1 = Trashed
+float_round
+	lda	FP0 + FLOAT_S		; If float is +/- infinity or NaN
+	and	#FLOAT_S_INF | FLOAT_S_NAN
+	bne	.done			; Then return float as is
+
+	lda	FP0 + FLOAT_S		; If exponent < -1, then return zero
+	and	#FLOAT_S_ENEG
+	bne	.negative_exponent
+
+	lda	FP0 + FLOAT_E		; Get exponent
+	jsr	util_frombcd		; Convert from BCD into binary
+	inc				; Increment to include extra digit
+	jsr	float_fix		; Fix to digits corresponding to exp + 1
+
+.done
+	rts
+
+.negative_exponent
+	lda	#<FP0			; Load address of FP0 into GP0
+	sta	GP0
+	lda	#>FP0
+	sta	GP0 + 1
+
+	lda	FP0 + FLOAT_E		; Get exponent
+	cmp	#$01			; If = -1, return +/- 1 if > +/- 0.5
+	bne	.zero			; Otherwise, return zero
+
+	lda	FP0 + FLOAT_M		; Get first digits of mantissa
+	cmp	#$50			; If >= 50, then return +/- 1
+	bcc	.zero			; Otherwise, return zero
+
+	ldx	FP0 + FLOAT_S		; Save FP0 states bit field in X
+
+	jsr	float_zero		; Set FP0 to zero
+
+	lda	#$10			; Set first digit to 1
+	sta	FP0
+
+	txa				; Get original float states bit field
+	and	#FLOAT_S_MNEG		; Mask to get negative mantissa flag
+	sta	FP0 + FLOAT_S		; Store back into FP0
+
+	rts
+
+.zero
+	jsr	float_zero		; Set FP0 to zero
+
+	rts
+
+!zone	float_floor
 ; Compute the integer floor of the float in FP0.
 ; INPUT:	FP0 = Value of float to compute the floor of
 ; OUTPUT:	FP0 = Value of computed float
 ;		A, X, Y, GP0-2, FP1 = Trashed
-float_floorint
+float_floor
 	lda	FP0 + FLOAT_S		; If float is +/- infinity or NaN
 	and	#FLOAT_S_INF | FLOAT_S_NAN
 	bne	.done			; Then return float as is

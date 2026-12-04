@@ -99,7 +99,7 @@ fio_disp
 
 .show_scientific
 	lda	#4			; Round to 4 displayable digits
-	jsr	float_round
+	jsr	float_fix
 
 	jsr	gfx_clear		; Clear display
 
@@ -268,7 +268,7 @@ fio_disp
 	sec
 	lda	#7			; Round to 7 displayable digits
 	sbc	GP5 + 1			; Subtract by number of prepended zeros
-	jsr	float_round
+	jsr	float_fix
 
 	lda	#1			; Set rounding pass completed flag
 	sta	GP3
@@ -679,7 +679,7 @@ fio_inputkey
 	lda	#FLOAT_E * 2		; Set digit count to exponent offset
 	sta	FIO_DIGITS
 
-	jsr	float_round		; Round to determine exponent shift
+	jsr	float_fix		; Round to determine exponent shift
 	bcs	.use_rounded
 
 	sec

@@ -11,6 +11,9 @@ PROGS_POW3_IDX
 PROGS_POW_IDX
 	!raw	"B^X", 0, 0, 0, 0, 0
 	!word	PROGS_POW
+PROGS_EXP_IDX
+	!raw	"e^X", 0, 0, 0, 0, 0
+	!word	PROGS_EXP
 PROGS_SQRT_IDX
 	!raw	'R' | $80, "X", 0, 0, 0, 0, 0, 0
 	!word	PROGS_SQRT

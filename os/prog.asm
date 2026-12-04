@@ -43,16 +43,18 @@ PROG_OPCODES
 	!word	_prog_gtn
 	PROG_OP_GEQ	= $13
 	!word	_prog_geq
-	PROG_OP_FLOOR	= $14
+	PROG_OP_ROUND	= $14
+	!word	_prog_round
+	PROG_OP_FLOOR	= $15
 	!word	_prog_floor
-	PROG_OP_ABS	= $15
+	PROG_OP_ABS	= $16
 	!word	_prog_abs
-	PROG_OP_FSPLIT	= $16
+	PROG_OP_FSPLIT	= $17
 	!word	_prog_fsplit
-	PROG_OP_FJOIN	= $17
+	PROG_OP_FJOIN	= $18
 	!word	_prog_fjoin
 
-PROG_N_OPCODES	= $18			; Number of opcodes defined in table
+PROG_N_OPCODES	= $19			; Number of opcodes defined in table
 
 PROG_VAL_SIZE	= FLOAT_SIZE		; Size of values on value stack
 PROG_E_SIZE	= $20			; Size of execution context frame
@@ -708,11 +710,22 @@ _prog_geq
 
 	rts				; Return with exit status already set
 
+!zone	_prog_round
+_prog_round
+	lda	#<float_round		; Load address of round routine
+	sta	GP2
+	lda	#>float_round
+	sta	GP2 + 1
+
+	jsr	prog_floatunop		; Perform unary operation
+
+	rts				; Return with exit status already set
+
 !zone	_prog_floor
 _prog_floor
-	lda	#<float_floorint	; Load address of floor routine
+	lda	#<float_floor		; Load address of floor routine
 	sta	GP2
-	lda	#>float_floorint
+	lda	#>float_floor
 	sta	GP2 + 1
 
 	jsr	prog_floatunop		; Perform unary operation

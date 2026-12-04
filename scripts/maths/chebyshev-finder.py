@@ -10,6 +10,11 @@ if len(sys.argv) < 2:
     sys.exit(1)
 
 match sys.argv[1]:
+    case "exp":
+        function = mp.exp
+        function_range = (-(mp.ln(10) / mp.mpf(2)), mp.ln(10) / mp.mpf(2))
+        terms = 9
+
     case "ln":
         function = mp.ln
         function_range = (mp.mpf(1) / mp.sqrt(2), mp.sqrt(2))
