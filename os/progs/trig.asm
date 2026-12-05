@@ -321,7 +321,7 @@ PROGS_ASIN_DATA
 	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
 	!byte	$00, $00, $00, $00, $00, $00, $00, FLOAT_S_NAN	; NaN
 	!byte	$70, $71, $06, $78, $11, $87, $01, FLOAT_S_ENEG	; 1 / SQRT(2)
-	!raw	"SQRT", 0, 0, 0, 0
+	!raw	'R' | $80, "X", 0, 0, 0, 0, 0, 0
 	!byte	$15, $70, $79, $63, $26, $80, $00, $00		; PI / 2
 
 PROGS_ACOS
@@ -370,5 +370,5 @@ PROGS_ATAN_INST
 
 PROGS_ATAN_DATA
 	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
-	!raw	"SQRT", 0, 0, 0, 0
+	!raw	'R' | $80, "X", 0, 0, 0, 0, 0, 0
 	!raw	"ASIN", 0, 0, 0, 0

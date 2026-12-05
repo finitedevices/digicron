@@ -35,26 +35,30 @@ PROG_OPCODES
 	!word	_prog_div
 	PROG_OP_EQU	= $0F
 	!word	_prog_equ
-	PROG_OP_LTN	= $10
+	PROG_OP_NEQ	= $10
+	!word	_prog_neq
+	PROG_OP_LTN	= $11
 	!word	_prog_ltn
-	PROG_OP_LEQ	= $11
+	PROG_OP_LEQ	= $12
 	!word	_prog_leq
-	PROG_OP_GTN	= $12
+	PROG_OP_GTN	= $13
 	!word	_prog_gtn
-	PROG_OP_GEQ	= $13
+	PROG_OP_GEQ	= $14
 	!word	_prog_geq
-	PROG_OP_ROUND	= $14
+	PROG_OP_NOT	= $15
+	!word	_prog_not
+	PROG_OP_ROUND	= $16
 	!word	_prog_round
-	PROG_OP_FLOOR	= $15
+	PROG_OP_FLOOR	= $17
 	!word	_prog_floor
-	PROG_OP_ABS	= $16
+	PROG_OP_ABS	= $18
 	!word	_prog_abs
-	PROG_OP_FSPLIT	= $17
+	PROG_OP_FSPLIT	= $19
 	!word	_prog_fsplit
-	PROG_OP_FJOIN	= $18
+	PROG_OP_FJOIN	= $1A
 	!word	_prog_fjoin
 
-PROG_N_OPCODES	= $19			; Number of opcodes defined in table
+PROG_N_OPCODES	= $1B			; Number of opcodes defined in table
 
 PROG_VAL_SIZE	= FLOAT_SIZE		; Size of values on value stack
 PROG_E_SIZE	= $20			; Size of execution context frame
@@ -666,6 +670,17 @@ _prog_equ
 
 	rts				; Return with exit status already set
 
+!zone	_prog_neq
+_prog_neq
+	lda	#<float_neq		; Load address of equality check routine
+	sta	GP2
+	lda	#>float_neq
+	sta	GP2 + 1
+
+	jsr	prog_floatbinop		; Perform binary operation
+
+	rts				; Return with exit status already set
+
 !zone	_prog_ltn
 _prog_ltn
 	lda	#<float_ltn		; Load address of equality check routine
@@ -707,6 +722,17 @@ _prog_geq
 	sta	GP2 + 1
 
 	jsr	prog_floatbinop		; Perform binary operation
+
+	rts				; Return with exit status already set
+
+!zone	_prog_not
+_prog_not
+	lda	#<float_not		; Load address of negation routine
+	sta	GP2
+	lda	#>float_not
+	sta	GP2 + 1
+
+	jsr	prog_floatunop		; Perform unary operation
 
 	rts				; Return with exit status already set
 

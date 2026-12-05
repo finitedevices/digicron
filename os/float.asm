@@ -1685,6 +1685,25 @@ float_equ
 
 	bra	.done			; Otherwise return false
 
+!zone	float_neq
+; Check whether FP0 is not equal to FP1 and store the a Boolean true (1) or
+; false (0) value in FP2.
+; INPUT:	FP0 = Value of first float to compare
+;		FP1 = Value of second float to compare
+; OUTPUT:	FP2 = Resultant Boolean value from comparison
+;		A, X, Y, GP0, GP1, FP0, FP1 = Trashed
+float_neq
+	jsr	float_equ		; Check if equal
+
+	lda	FP2			; Invert first digit of FP2 mantissa to
+	eor	#$10			; invert Boolean result
+	sta	FP2
+
+	clc
+
+.done
+	rts
+
 !zone	float_ltn
 ; Check whether FP0 is strictly less than FP1 and store the a Boolean true (1)
 ; or false (0) value in FP2.
@@ -1796,6 +1815,32 @@ float_geq
 	sec
 	rts
 
+!zone	float_not
+; Negate the value in FP0 such that if it is false (0), then it is set to true
+; (1), or false (0) for any other value.
+; INPUT:	FP0 = Value of float to negate
+; OUTPUT:	FP0 = Resultant Boolean value of negated float
+float_not
+	lda	#<FP0			; Store FP0 address in GP0
+	sta	GP0
+	lda	#>FP0
+	sta	GP0 + 1
+
+	jsr	float_iszero		; Check if value is zero
+	bcs	.set_true		; If zero then set to true (1)
+
+	jsr	float_zero		; Set FP0 to zero
+
+	rts
+
+.set_true
+	jsr	float_zero		; Set FP0 to zero
+
+	lda	#$10			; Set first digit of mantissa to 1
+	sta	FP0 + FLOAT_M
+
+	rts
+
 !zone	float_round
 ; Round the float in FP0 to the nearest integer.
 ; INPUT:	FP0 = Value of float to round
@@ -1836,8 +1881,8 @@ float_round
 
 	jsr	float_zero		; Set FP0 to zero
 
-	lda	#$10			; Set first digit to 1
-	sta	FP0
+	lda	#$10			; Set first digit of mantissa to 1
+	sta	FP0 + FLOAT_M
 
 	txa				; Get original float states bit field
 	and	#FLOAT_S_MNEG		; Mask to get negative mantissa flag

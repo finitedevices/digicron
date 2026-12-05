@@ -34,35 +34,83 @@ PROGS_POW
 	!raw	"BX>A", 0, 0, 0, 0	; PROG_H_SIG
 	!word	PROGS_POW_INST		; PROG_H_IBASE
 	!word	PROGS_POW_DATA		; PROG_H_DBASE
-	!byte	$13			; PROG_H_ICOUNT
-	!byte	$01			; PROG_H_DCOUNT
+	!byte	$2A			; PROG_H_ICOUNT
+	!byte	$06			; PROG_H_DCOUNT
 	!word	$0000
-
-; TODO: Make POW program compute non-integer powers
 
 PROGS_POW_INST
 	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_GOIF,	$05
-	!byte	PROG_OP_DROP,	$00
-	!byte	PROG_OP_PUSH,	$00
-	!byte	PROG_OP_RETURN, $00
-	!byte	PROG_OP_SET,	'x'
-	!byte	PROG_OP_DUP,	$00
-	!byte	PROG_OP_SET,	'b'
-	!byte	PROG_OP_GET,	'x'
-	!byte	PROG_OP_PUSH,	$00
-	!byte	PROG_OP_EQU,	$00
-	!byte	PROG_OP_GOIF,	$04
+	!byte	PROG_OP_DUP,	$00	; If X != X, then is NaN, so return NaN
+	!byte	PROG_OP_NEQ,	$00
+	!byte	PROG_OP_GOIF,	$FF
+
+	!byte	PROG_OP_SET,	'x'	; Store exponent in local x
+	!byte	PROG_OP_SET,	'b'	; Store base in local b
+
+	; The first step is to determine whether to compute B ^ X using
+	; B ^ X = e ^ (X * LN(B)), or to simply multiply 1 by B repeated X
+	; times, which can be quicker for small X, but is only valid when X is
+	; an integer. If X is negative, then we compute 1 / (B ^ |X|).
+
+	!byte	PROG_OP_GET,	'x'	; Get exponent
+	!byte	PROG_OP_PUSH,	$00	; If < 0, then compute as 1 / (B ^ X)
+	!byte	PROG_OP_GEQ,	$00
+	!byte	PROG_OP_GOIF,	$11
+
+	!byte	PROG_OP_PUSH,	$01	; Compute 1 / (B ^ |X|)
 	!byte	PROG_OP_GET,	'b'
-	!byte	PROG_OP_MUL,	$00
 	!byte	PROG_OP_GET,	'x'
-	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_ABS,	$00
+	!byte	PROG_OP_CALL,	$03
+	!byte	PROG_OP_DIV,	$00
+	!byte	PROG_OP_RETURN,	$00
+
+	!byte	PROG_OP_GET,	'x'	; Get exponent
+	!byte	PROG_OP_PUSH,	$02	; If > 30, then compute using EXP and LN
+	!byte	PROG_OP_GTN,	$00
+	!byte	PROG_OP_GOIF,	$25
+
+	!byte	PROG_OP_GET,	'x'	; Get exponent
+	!byte	PROG_OP_DUP,	$00
+	!byte	PROG_OP_FLOOR,	$00
+	!byte	PROG_OP_NEQ,	$00	; If exponent != FLOOR(exponent)
+	!byte	PROG_OP_GOIF,	$25	; Then is fractional, so use EXP and LN
+
+	; This is the method that computes B ^ X by multiplying 1 by B repeated
+	; X times. Here, X is decremented until it reaches 0, and the result
+	; is multiplied by B for each iteration.
+
+	!byte	PROG_OP_PUSH,	$01	; Use 1 as starting value
+
+	!byte	PROG_OP_GET,	'x'	; Get exponent
+	!byte	PROG_OP_NOT,	$00
+	!byte	PROG_OP_GOIF,	$FF	; If zero then return
+
+	!byte	PROG_OP_GET,	'b'	; Multiply current value by base
+	!byte	PROG_OP_MUL,	$00
+
+	!byte	PROG_OP_GET,	'x'	; Decrement exponent
+	!byte	PROG_OP_PUSH,	$01
 	!byte	PROG_OP_SUB,	$00
 	!byte	PROG_OP_SET,	'x'
-	!byte	PROG_OP_GOTO,	$08
+
+	!byte	PROG_OP_GOTO,	$1B
+
+	; This is the method that computes B ^ X using EXP and LN.
+
+	!byte	PROG_OP_GET,	'b'	; Compute e ^ (X * LN(B))
+	!byte	PROG_OP_CALL,	$04
+	!byte	PROG_OP_GET,	'x'
+	!byte	PROG_OP_MUL,	$00
+	!byte	PROG_OP_CALL,	$05
 
 PROGS_POW_DATA
-	!byte	$10, $00, $00, $00, $00, $00, $00, $00
+	!byte	$00, $00, $00, $00, $00, $00, $00, $00		; 0
+	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
+	!byte	$30, $00, $00, $00, $00, $00, $01, $00		; 30
+	!raw	"B^X", 0, 0, 0, 0, 0
+	!raw	"LN", 0, 0, 0, 0, 0, 0
+	!raw	"e^X", 0, 0, 0, 0, 0
 
 PROGS_EXP
 	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
