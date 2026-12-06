@@ -6,20 +6,19 @@ PROGS_POW2
 	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
 	!word	PROGS_POW2_INST		; PROG_H_IBASE
 	!word	$0000			; PROG_H_DBASE
-	!byte	$03			; PROG_H_ICOUNT
+	!byte	$02			; PROG_H_ICOUNT
 	!byte	$00			; PROG_H_DCOUNT
 	!word	$0000
 
 PROGS_POW2_INST
 	!byte	PROG_OP_DUP,	$00
 	!byte	PROG_OP_MUL,	$00
-	!byte	PROG_OP_RETURN,	$00
 
 PROGS_POW3
 	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
 	!word	PROGS_POW3_INST		; PROG_H_IBASE
 	!word	$0000			; PROG_H_DBASE
-	!byte	$05			; PROG_H_ICOUNT
+	!byte	$04			; PROG_H_ICOUNT
 	!byte	$00			; PROG_H_DCOUNT
 	!word	$0000
 
@@ -28,7 +27,6 @@ PROGS_POW3_INST
 	!byte	PROG_OP_DUP,	$00
 	!byte	PROG_OP_MUL,	$00
 	!byte	PROG_OP_MUL,	$00
-	!byte	PROG_OP_RETURN,	$00
 
 PROGS_POW
 	!raw	"BX>A", 0, 0, 0, 0	; PROG_H_SIG
@@ -211,3 +209,19 @@ PROGS_EXP_DATA
         !byte   $25, $63, $59, $27, $60, $93, $05, FLOAT_S_ENEG ; 2.5635928E-5
 	!byte	$23, $02, $58, $50, $92, $99, $00, $00		; LN(10)
 	!byte	$80, $00, $00, $00, $00, $00, $00, $00		; 8
+
+PROGS_INV
+	!raw	"X>A", 0, 0, 0, 0, 0	; PROG_H_SIG
+	!word	PROGS_INV_INST		; PROG_H_IBASE
+	!word	PROGS_INV_DATA		; PROG_H_DBASE
+	!byte	$03			; PROG_H_ICOUNT
+	!byte	$01			; PROG_H_DCOUNT
+	!word	$0000
+
+PROGS_INV_INST
+	!byte	PROG_OP_PUSH,	$00
+	!byte	PROG_OP_SWAP,	$00
+	!byte	PROG_OP_DIV,	$00
+
+PROGS_INV_DATA
+	!byte	$10, $00, $00, $00, $00, $00, $00, $00		; 1
