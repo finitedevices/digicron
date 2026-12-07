@@ -20,6 +20,12 @@ PROGS_INV_IDX
 PROGS_SQRT_IDX
 	!raw	'R' | $80, "X", 0, 0, 0, 0, 0, 0
 	!word	PROGS_SQRT
+PROGS_CBRT_IDX
+	!raw	'3' | $80, 'R' | $80, "X", 0, 0, 0, 0, 0
+	!word	PROGS_ROOT
+PROGS_ROOT_IDX
+	!raw	"Y", 'R' | $80, "X", 0, 0, 0, 0, 0
+	!word	PROGS_ROOT
 PROGS_LOG_IDX
 	!raw	"LOG", 0, 0, 0, 0, 0
 	!word	PROGS_LOG

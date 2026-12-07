@@ -1213,6 +1213,9 @@ prog_builtin
 ; OUTPUT:	C = Set if the user cancelled input entry
 ;		A, X, Y, GP0-7, FP0, CALC_STACK_X = Trashed
 prog_askinputs
+	; TODO: Maybe don't confirm value if none has been entered and equals
+	; key is pressed while prompt is being shown
+
 	lda	GP0			; Store signature address in GP6
 	sta	GP6
 	lda	GP0 + 1

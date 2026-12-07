@@ -23,6 +23,7 @@ CALC_OP_SUB	= KEY_SUB		; Subtraction selected
 CALC_OP_MUL	= KEY_MUL		; Multiplication selected
 CALC_OP_DIV	= KEY_DIV		; Division selected
 CALC_OP_POW	= KEY_MUL | $80		; Base exponentiation selected
+CALC_OP_ROOT	= KEY_DIV | $80		; nth root selected
 
 ; Calculator top-level menu items
 CALC_TOP_MENU
@@ -45,6 +46,8 @@ CALC_FUNC_MENU
 	!word	PROGS_EXP_IDX, $0000
 	!word	PROGS_INV_IDX, $0000
 	!word	PROGS_SQRT_IDX, $0000
+	!word	PROGS_CBRT_IDX, $0000
+	!word	PROGS_ROOT_IDX, calc_rootop
 	!word	PROGS_LOG_IDX, $0000
 	!word	PROGS_LN_IDX, $0000
 	!word	PROGS_FLOOR_IDX, $0000
@@ -64,6 +67,8 @@ CALC_FUNCS
 	!word	PROGS_EXP
 	!word	PROGS_INV
 	!word	PROGS_SQRT
+	!word	PROGS_CBRT
+	!word	PROGS_ROOT
 	!word	PROGS_LOG
 	!word	PROGS_LN
 	!word	PROGS_FLOOR
@@ -312,11 +317,24 @@ calc_main
 
 .check_pow
 	cmp	#CALC_OP_POW		; If operation is base exponentiation
-	bne	.binop_done
+	bne	.check_root
 
 	lda	#<PROGS_POW		; Then load power program addr
 	sta	GP0
 	lda	#>PROGS_POW
+	sta	GP0 + 1
+
+	jsr	calc_runbinopfunc	; Run program using binary operands
+
+	bra	.binop_done
+
+.check_root
+	cmp	#CALC_OP_ROOT		; If operation is base exponentiation
+	bne	.binop_done
+
+	lda	#<PROGS_ROOT		; Then load power program addr
+	sta	GP0
+	lda	#>PROGS_ROOT
 	sta	GP0 + 1
 
 	jsr	calc_runbinopfunc	; Run program using binary operands
@@ -1087,6 +1105,17 @@ calc_funcmenu
 ; OUTPUT:	None
 calc_powop
 	lda	#CALC_OP_POW		; Set binary operation function to
+	sta	CALC_BINOPFUNC		; perform
+
+	rts
+
+!zone	calc_rootop
+; Set the calculator state such that the next operation to be performed is
+; computing the nth root.
+; INPUT:	None
+; OUTPUT:	None
+calc_rootop
+	lda	#CALC_OP_ROOT		; Set binary operation function to
 	sta	CALC_BINOPFUNC		; perform
 
 	rts
