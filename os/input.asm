@@ -196,7 +196,7 @@ input_keytobcd
 
 !zone	input_showmenu
 ; Show an interactive menu where the user can select an option. The menu items
-; must be stored in a table, pointed to by the address in GP0. This table must
+; must be stored in a table pointed to by the address in GP0. This table must
 ; contain menu items in the form of pairs of string pointers and dispatch
 ; addresses, with each string pointer referencing the string to display for that
 ; menu item, and each dispatch address referencing the address to call as a
