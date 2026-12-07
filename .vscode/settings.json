@@ -1,8 +1,5 @@
 {
-    "files.associations": {
-        "*.asm": "platformio-debug.asm"
-    },
-    "[platformio-debug.asm]": {
+    "[asm]": {
         "editor.tabSize": 8,
         "editor.insertSpaces": false
     },
