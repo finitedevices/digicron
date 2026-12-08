@@ -148,6 +148,9 @@ input_getkeypress
 
 	plx
 	plp
+
+	cmp	#0			; Ensure equality checks work on return
+
 	rts
 
 !zone	input_keytobcd

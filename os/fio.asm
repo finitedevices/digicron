@@ -750,8 +750,8 @@ fio_input
 .get_first_key
 	jsr	input_getkeypress	; Check first pressed key
 	beq	.get_first_key		; If not pressed yet then wait
-	cmp	#KEY_PRESS | KEY_SUB	; If - pressed, then negate
-	beq	.negate
+	cmp	#KEY_PRESS | KEY_EQU	; If = pressed, then don't confirm entry
+	beq	.disp_input
 
 	bra	.handle_key
 
@@ -768,6 +768,7 @@ fio_input
 	jsr	fio_inputkey		; Handle pressed key
 	bcc	.get_key		; If C clear then no need to re-render
 
+.disp_input
 	jsr	fio_dispinput		; Display current input state
 
 	bra	.get_key
