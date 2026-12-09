@@ -2,6 +2,7 @@
 ; Executes stack-based programs using a custom bytecode format.
 
 ; Program opcode dispatch table
+; TODO: Reduce code by simplifying unary and binary operation handling
 PROG_OPCODES
 	PROG_OP_NONE	= $00
 	!word	_prog_none
