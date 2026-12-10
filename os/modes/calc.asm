@@ -27,36 +27,72 @@ CALC_OP_ROOT	= KEY_DIV | $80		; nth root selected
 
 ; Calculator top-level menu items
 CALC_TOP_MENU
-	!word	CALC_FUNC_MSG, calc_funcmenu
-	!word	CALC_CONFIG_MSG, calc_configmenu
+	!word	CALC_POWER_MSG,		$0000
+	!word	CALC_ROOT_MSG,		$0001
+	!word	CALC_TRIG_MSG,		$0002
+	!word	CALC_LOGS_MSG,		$0003
+	!word	CALC_NUMERIC_MSG,	$0004
+	!word	CALC_CONFIG_MSG,	calc_configmenu
 	!word	$0000
 
-CALC_FUNC_MSG
-	!raw	"FUNC", 0
+; Calculator function submenus
+CALC_FUNC_MENUS
+	!word	CALC_POWER_MENU
+	!word	CALC_ROOT_MENU
+	!word	CALC_TRIG_MENU
+	!word	CALC_LOG_MENU
+	!word	CALC_NUMERIC_MENU
+
+CALC_POWER_MSG
+	!raw	"POWER", 0
+
+CALC_ROOT_MSG
+	!raw	"ROOT", 0
+
+CALC_TRIG_MSG
+	!raw	"TRIG", 0
+
+CALC_LOGS_MSG
+	!raw	"LOGS", 0
+
+CALC_NUMERIC_MSG
+	!raw	"NUMERIC", 0
 
 CALC_CONFIG_MSG
 	!raw	"CONFIG", 0
 
-; Calculator function menu items
-; Using function names directly from index table
-CALC_FUNC_MENU
-	!word	PROGS_POW2_IDX, $0000
-	!word	PROGS_POW3_IDX, $0000
-	!word	PROGS_POW_IDX, calc_powop
-	!word	PROGS_EXP_IDX, $0000
-	!word	PROGS_INV_IDX, $0000
-	!word	PROGS_SQRT_IDX, $0000
-	!word	PROGS_CBRT_IDX, $0000
-	!word	PROGS_ROOT_IDX, calc_rootop
-	!word	PROGS_LOG_IDX, $0000
-	!word	PROGS_LN_IDX, $0000
-	!word	PROGS_FLOOR_IDX, $0000
-	!word	PROGS_SIN_IDX, $0000
-	!word	PROGS_COS_IDX, $0000
-	!word	PROGS_TAN_IDX, $0000
-	!word	PROGS_ASIN_IDX, $0000
-	!word	PROGS_ACOS_IDX, $0000
-	!word	PROGS_ATAN_IDX, $0000
+; Calculator function menu items using function names directly from index table
+
+CALC_POWER_MENU
+	!word	PROGS_POW2_IDX,		$0000
+	!word	PROGS_POW3_IDX,		$0001
+	!word	PROGS_POW_IDX,		calc_powop
+	!word	PROGS_EXP_IDX,		$0003
+	!word	PROGS_INV_IDX,		$0004
+	!word	$0000
+
+CALC_ROOT_MENU
+	!word	PROGS_SQRT_IDX,		$0005
+	!word	PROGS_CBRT_IDX,		$0006
+	!word	PROGS_ROOT_IDX,		calc_rootop
+	!word	$0000
+
+CALC_LOG_MENU
+	!word	PROGS_LOG_IDX,		$0008
+	!word	PROGS_LN_IDX,		$0009
+	!word	$0000
+
+CALC_TRIG_MENU
+	!word	PROGS_SIN_IDX,		$000A
+	!word	PROGS_COS_IDX,		$000B
+	!word	PROGS_TAN_IDX,		$000C
+	!word	PROGS_ASIN_IDX,		$000D
+	!word	PROGS_ACOS_IDX,		$000E
+	!word	PROGS_ATAN_IDX,		$000F
+	!word	$0000
+
+CALC_NUMERIC_MENU
+	!word	PROGS_FLOOR_IDX,	$0010
 	!word	$0000
 
 ; Calculator function addresses
@@ -71,13 +107,13 @@ CALC_FUNCS
 	!word	PROGS_ROOT
 	!word	PROGS_LOG
 	!word	PROGS_LN
-	!word	PROGS_FLOOR
 	!word	PROGS_SIN
 	!word	PROGS_COS
 	!word	PROGS_TAN
 	!word	PROGS_ASIN
 	!word	PROGS_ACOS
 	!word	PROGS_ATAN
+	!word	PROGS_FLOOR
 
 ; Calculator configuration menu items
 CALC_CONFIG_MENU
@@ -1056,29 +1092,47 @@ calc_topmenu
 
 	lda	#0			; Set initial item index to 0
 	jsr	input_showmenu
+	bcs	.done			; If cancelled then early exit
 
+	lda	GP0 + 1			; If dispatch address LSB is nonzero
+	bne	.done			; Then not function submenu; early exit
+
+	lda	#<CALC_FUNC_MENUS	; Load function menu addresses array
+	sta	GP1			; base address into GP1
+	lda	#>CALC_FUNC_MENUS
+	sta	GP1 + 1
+
+	lda	GP0			; GP0 is index into addresses array
+	asl				; Shift to use as index into array
+	tay
+
+	lda	(GP1),y			; Store LSB of address of function menu
+	sta	GP0			; from array in GP1
+	iny
+	lda	(GP1),y
+	sta	GP0 + 1
+
+	jsr	calc_funcmenu		; Show respective function menu
+
+.done
 	rts
 
 !zone	calc_funcmenu
-; Show the calculator's function menu.
-; INPUT:	None
+; Show a calculator function menu.
+; INPUT:	GP0 = Address of function menu's items array
 ; OUTPUT:	None
 ;		A, X, Y, FP0-3, GP0-4 = Trashed
 calc_funcmenu
-	lda	#<CALC_FUNC_MENU	; Load function menu array address
-	sta	GP0
-	lda	#>CALC_FUNC_MENU
-	sta	GP0 + 1
-
-	lda	#0			; Set initial index to 0
+	lda	#0			; Set initial item index to 0
 	jsr	input_showmenu
 	bcs	.done			; If cancelled then early exit
 
-	asl				; Shift selection index to use as index
-	tay				; into function addresses table
-
 	lda	GP0 + 1			; If dispatch address LSB is nonzero
-	bne	.done			; Then special call made; early exit
+	bne	.done			; Then special call mode; early exit
+
+	lda	GP0			; Shift index from table to use as index
+	asl				; into function addresses array
+	tay
 
 	lda	#<CALC_FUNCS		; Store address of function addresses
 	sta	GP1			; table in GP1
