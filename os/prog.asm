@@ -2,62 +2,88 @@
 ; Executes stack-based programs using a custom bytecode format.
 
 ; Program opcode dispatch table
-; TODO: Reduce code by simplifying unary and binary operation handling
 PROG_OPCODES
 	PROG_OP_NONE	= $00
 	!word	_prog_none
+	!word	$0000
 	PROG_OP_RETURN	= $01
 	!word	_prog_return
+	!word	$0000
 	PROG_OP_PUSH	= $02
 	!word	_prog_push
+	!word	$0000
 	PROG_OP_DROP	= $03
 	!word	_prog_drop
+	!word	$0000
 	PROG_OP_DUP	= $04
 	!word	_prog_dup
+	!word	$0000
 	PROG_OP_SWAP	= $05
 	!word	_prog_swap
+	!word	$0000
 	PROG_OP_GOTO	= $06
 	!word	_prog_goto
+	!word	$0000
 	PROG_OP_GOIF	= $07
 	!word	_prog_goif
+	!word	$0000
 	PROG_OP_CALL	= $08
 	!word	_prog_call
+	!word	$0000
 	PROG_OP_GET	= $09
 	!word	_prog_get
+	!word	$0000
 	PROG_OP_SET	= $0A
 	!word	_prog_set
+	!word	$0000
 	PROG_OP_ADD	= $0B
-	!word	_prog_add
+	!word	prog_floatbinop
+	!word	float_add
 	PROG_OP_SUB	= $0C
-	!word	_prog_sub
+	!word	prog_floatbinop
+	!word	float_sub
 	PROG_OP_MUL	= $0D
-	!word	_prog_mul
+	!word	prog_floatbinop
+	!word	float_mul
 	PROG_OP_DIV	= $0E
-	!word	_prog_div
+	!word	prog_floatbinop
+	!word	float_div
 	PROG_OP_EQU	= $0F
-	!word	_prog_equ
+	!word	prog_floatbinop
+	!word	float_equ
 	PROG_OP_NEQ	= $10
-	!word	_prog_neq
+	!word	prog_floatbinop
+	!word	float_neq
 	PROG_OP_LTN	= $11
-	!word	_prog_ltn
+	!word	prog_floatbinop
+	!word	float_ltn
 	PROG_OP_LEQ	= $12
-	!word	_prog_leq
+	!word	prog_floatbinop
+	!word	float_leq
 	PROG_OP_GTN	= $13
-	!word	_prog_gtn
+	!word	prog_floatbinop
+	!word	float_gtn
 	PROG_OP_GEQ	= $14
-	!word	_prog_geq
+	!word	prog_floatbinop
+	!word	float_geq
 	PROG_OP_NOT	= $15
-	!word	_prog_not
+	!word	prog_floatunop
+	!word	float_not
 	PROG_OP_ROUND	= $16
-	!word	_prog_round
+	!word	prog_floatunop
+	!word	float_round
 	PROG_OP_FLOOR	= $17
-	!word	_prog_floor
+	!word	prog_floatunop
+	!word	float_floor
 	PROG_OP_ABS	= $18
-	!word	_prog_abs
+	!word	prog_floatunop
+	!word	float_abs
 	PROG_OP_FSPLIT	= $19
 	!word	_prog_fsplit
+	!word	$0000
 	PROG_OP_FJOIN	= $1A
-	!word	_prog_fjoin
+	!word	prog_floatbinop
+	!word	float_join
 
 PROG_N_OPCODES	= $1B			; Number of opcodes defined in table
 
@@ -112,9 +138,12 @@ prog_init
 ; Step the program that is currently being executed.
 ; INPUT:	None
 ; OUTPUT:	C = Set if program execution has finished
-;		A, X, Y, FP0-3, GP0-2 = Trashed
+;		A, X, Y, FP0-3, GP0-2 = Trashed (refer to operation routines for
+;		other trashed values)
 ; VARIABLES:	GP0 = Current address pointing to opcode dispatch table
 ;		GP1 = Dispatch address from opcode dispatch table
+;		GP2 = Secondary dispatch address (passed to routine in dispatch
+;		address)
 prog_step
 	lda	#<PROG_OPCODES		; Load opcodes table base addr into GP0
 	sta	GP0
@@ -139,6 +168,7 @@ prog_step
 	cmp	#PROG_N_OPCODES		; Check if opcode is in table bounds
 	bcs	.illegal		; If not, then illegal opcode
 	asl				; Shift to use opcode as address index
+	asl
 	clc
 	adc	GP0			; Add to base address LSB
 	sta	GP0
@@ -146,12 +176,18 @@ prog_step
 	adc	#0
 	sta	GP0 + 1
 
-	ldy	#0			; Get dispatch address by dereferencing
-	lda	(GP0),y			; address into opcode dispatch table
-	sta	GP1
+	ldy	#0
+	lda	(GP0),y			; Get dispatch address by dereferencing
+	sta	GP1			; address into opcode dispatch table
 	iny
 	lda	(GP0),y
 	sta	GP1 + 1
+	iny
+	lda	(GP0),y			; Do same for secondary dispatch address
+	sta	GP2
+	iny
+	lda	(GP0),y
+	sta	GP2 + 1
 
 	jmp	(GP1)			; Execute dispatch address
 
@@ -616,160 +652,6 @@ _prog_set
 	sec
 	rts
 
-!zone	_prog_add
-_prog_add
-	lda	#<float_add		; Load address of addition routine
-	sta	GP2
-	lda	#>float_add
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_sub
-_prog_sub
-	lda	#<float_sub		; Load address of subtraction routine
-	sta	GP2
-	lda	#>float_sub
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_mul
-_prog_mul
-	lda	#<float_mul		; Load address of multiplication routine
-	sta	GP2
-	lda	#>float_mul
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_div
-_prog_div
-	lda	#<float_div		; Load address of division routine
-	sta	GP2
-	lda	#>float_div
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_equ
-_prog_equ
-	lda	#<float_equ		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_equ
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_neq
-_prog_neq
-	lda	#<float_neq		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_neq
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_ltn
-_prog_ltn
-	lda	#<float_ltn		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_ltn
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_leq
-_prog_leq
-	lda	#<float_leq		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_leq
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_gtn
-_prog_gtn
-	lda	#<float_gtn		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_gtn
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_geq
-_prog_geq
-	lda	#<float_geq		; Load address of equality check routine
-	sta	GP2
-	lda	#>float_geq
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_not
-_prog_not
-	lda	#<float_not		; Load address of negation routine
-	sta	GP2
-	lda	#>float_not
-	sta	GP2 + 1
-
-	jsr	prog_floatunop		; Perform unary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_round
-_prog_round
-	lda	#<float_round		; Load address of round routine
-	sta	GP2
-	lda	#>float_round
-	sta	GP2 + 1
-
-	jsr	prog_floatunop		; Perform unary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_floor
-_prog_floor
-	lda	#<float_floor		; Load address of floor routine
-	sta	GP2
-	lda	#>float_floor
-	sta	GP2 + 1
-
-	jsr	prog_floatunop		; Perform unary operation
-
-	rts				; Return with exit status already set
-
-!zone	_prog_abs
-_prog_abs
-	lda	#<float_abs		; Load address of abs routine
-	sta	GP2
-	lda	#>float_abs
-	sta	GP2 + 1
-
-	jsr	prog_floatunop		; Perform unary operation
-
-	rts				; Return with exit status already set
-
 !zone	_prog_fsplit
 _prog_fsplit
 	lda	#<FP0			; Use FP0 as destination address for
@@ -814,17 +696,6 @@ _prog_fsplit
 
 	sec
 	rts
-
-!zone	_prog_fjoin
-_prog_fjoin
-	lda	#<float_join		; Load address of float join routine
-	sta	GP2
-	lda	#>float_join
-	sta	GP2 + 1
-
-	jsr	prog_floatbinop		; Perform binary operation
-
-	rts				; Return with exit status already set
 
 !zone	prog_getoperand
 ; Get the address of the operand data value for the current instruction.
