@@ -33,8 +33,16 @@
 ; File header byte layout:
 ;    0     1     2     3     4     5     6     7
 ; +===============================================+	'F' = File magic number
-; | 'F' | S S | A A | A A | T T | C C | Z Z | Z Z |	S = States bit field
+; | 'F' | S S | A A | A A | T T | N N | C C | Z Z |	S = States bit field
 ; +===============================================+	A = Mode author ID
 ;							T = Type ID
+;							N = Continuation blk idx
 ;							C = Checksum
-;							Z = Size
+;							Z = Size / 16
+
+; Should a file exceed the size of a block, its contents may overflow into the
+; first entry of another block. The block's first file entry that contains the
+; rest of the overflowing data shall have a magic number of '+' to indicate that
+; it is not an entry for a regular file. The original file entry must store the
+; index of the overflowing data's block in byte 6 and its states bit field set
+; accordingly to indicate overflowing data.
