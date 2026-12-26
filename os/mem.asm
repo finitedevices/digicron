@@ -319,6 +319,31 @@ CLOCK		= $7F82			; Hundredths of a second
 ; SIZE:		$01
 CLOCK_UPDHNDL	= $7F84
 
+; Flash block pointer
+; RANGE:	$7FE0 - $7FE1
+; SIZE:		$02
+FLASH_BLKPTR	= $7FE0
+
+; Flash block index
+; RANGE:	$7FE2 - $7FE2
+; SIZE:		$01
+FLASH_BLKIDX	= $7FE2
+
+; Flash command
+; RANGE:	$7FE3 - $7FE3
+; SIZE:		$01
+FLASH_COMMAND	= $7FE3
+
+; Flash output data
+; RANGE:	$7FE4 - $7FE7
+; SIZE:		$04
+FLASH_OUT	= $7FE4
+
+; Flash data window
+; RANGE:	$7FF0 - $7FFF
+; SIZE:		$10
+FLASH_WINDOW	= $7FF0
+
 ; Font array definition — must be aligned to start of page (LSB = 0)
 ; RANGE:	$F000 - $F7FF
 ; SIZE:		$0800

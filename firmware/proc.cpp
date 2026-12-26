@@ -7,6 +7,7 @@
 #include "proc.h"
 #include "_rom.h"
 #include "input.h"
+#include "flash.h"
 
 #define RTC_FREQ 32768
 
@@ -42,6 +43,14 @@ void second_interrupt_handler() {
     }
 #endif
 
+uint32_t get_flash_addr() {
+    return (
+        (proc::ram[0x7FE2] << 16) |
+        (proc::ram[0x7FE1] << 8) |
+        proc::ram[0x7FE0]
+    );
+}
+
 uint8_t ram_read(uint16_t addr, bool is_debug) {
     if (addr & 0x8000) {
         return rom[addr & 0x7FFF];
@@ -61,6 +70,10 @@ uint8_t ram_read(uint16_t addr, bool is_debug) {
 
     if (addr == 0x7F83) {
         return (updated_time / 10) >> 8;
+    }
+
+    if ((addr & 0xFFF0) == 0x7FF0) {
+        return flash::read(get_flash_addr() + (addr & 0x0F));
     }
 
     return proc::ram[addr];
@@ -125,6 +138,16 @@ void ram_write(uint16_t addr, uint8_t data) {
         if (data && !proc::ram[0x7F84]) {
             updated_time = current_time;
         }
+    }
+
+    if (addr == 0x7FE3) {
+        if (data == 0x01) {
+            flash::write(get_flash_addr(), proc::ram + 0x7FE4, 4);
+        } else if (data == 0x02) {
+            flash::erase(get_flash_addr());
+        }
+
+        return;
     }
 
     proc::ram[addr] = data;

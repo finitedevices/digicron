@@ -35,7 +35,7 @@
 ; +===============================================+	'F' = File magic number
 ; | 'F' | S S | A A | A A | T T | N N | C C | Z Z |	S = States bit field
 ; +===============================================+	A = Mode author ID
-;							T = Type ID
+;							T = File type ID
 ;							N = Continuation blk idx
 ;							C = Checksum
 ;							Z = Size / 16
@@ -46,3 +46,40 @@
 ; it is not an entry for a regular file. The original file entry must store the
 ; index of the overflowing data's block in byte 6 and its states bit field set
 ; accordingly to indicate overflowing data.
+
+; Filesystem block count
+BLOCK_COUNT	= 24
+
+; Block size constant
+BLOCK_SIZE	= $1000
+
+; Block header value offsets
+BLOCK_H_MAGIC	= $00			; Magic number
+BLOCK_H_VERSION	= $04			; Version number
+BLOCK_H_PURPOSE	= $05			; Assigned purpose
+
+; Block purposes (bit field)
+BLOCK_P_GENERAL	= $00			; General file storage
+BLOCK_P_STATE	= $01			; System state storage
+BLOCK_P_CONFIG	= $02			; Configuration storage
+BLOCK_P_MODE	= $03			; Mode code storage
+BLOCK_P_EPHEM	= $04			; Ephemeral file storage
+
+; Block header size constant
+BLOCK_H_SIZE	= $08
+
+; File header value offsets
+FILE_H_MAGIC	= $00			; Magic number
+FILE_H_STATES	= $01			; States bit field
+FILE_H_AUTHOR	= $02			; Mode author ID
+FILE_H_TYPE	= $04			; File type ID
+FILE_H_CONTINUE	= $05			; Continuation block index
+FILE_H_CHECKSUM	= $06			; Checksum
+FILE_H_SIZE16	= $07			; Size / 16 for current entry
+
+; File header size constant
+FILE_H_SIZE	= $08
+
+FILE_S_CURRENT	= $01			; Clear if file is deleted
+FILE_S_COMMIT	= $02			; Clear if file is committed
+FILE_S_CONTINUE	= $04			; Clear if file continues in another blk

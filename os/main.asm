@@ -28,6 +28,7 @@ boot
 !source "os/time.asm"
 !source "os/input.asm"
 !source "os/gfx.asm"
+!source "os/fs.asm"
 !source "os/float.asm"
 !source "os/fio.asm"
 !source "os/prog.asm"

@@ -25,6 +25,10 @@ comp.lang.c (Usenet). 27 April.
 https://groups.google.com/g/comp.lang.c/c/IvROHSayPEM/m/fQ7B2J5wn10J<br>
 Accessed 12 July 2026.
 
+Thach, Ha and Herbert, Tood. 2019. _flash\_nrf5x.c_. In _Arduino Core for Adafruit Bluefruit nRF52 Boards_.<br>
+https://github.com/adafruit/Adafruit_nRF52_Arduino/blob/275da60c803b438d008159dc132d11be3f30db90/libraries/InternalFileSytem/src/flash/flash_nrf5x.c<br>
+Accessed 26 December 2026.
+
 Wolfram Research. n.d. _Maclaurin Series_.<br>
 https://mathworld.wolfram.com/MaclaurinSeries.html<br>
 Accessed 13 November 2026.
