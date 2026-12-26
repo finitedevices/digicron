@@ -1,0 +1,40 @@
+; FILESYSTEM
+; Routines for managing the filesystem and creating, reading, writing and
+; deleting files.
+
+; The DIGICRON's flash memory is organised into 4 KiB blocks. Due to hardware
+; limitations, prior to being written to, all blocks are initially set with all
+; bits set to 1. Blocks can only be written to by blowing bits to 0, and writes
+; can only occur at a 4-byte aligned word level. Once bits are blown to 0, they
+; cannot be individually returned to being set to 1; the only way to achieve
+; this is to erase a block, which sets all bits in a block back to 1.
+
+; Files are written using an append-only approach. If a file needs to be
+; overwritten or deleted, then a bit will be blown to 0 in the file metadata to
+; indicate that the file contents are now outdated. Once all the files that
+; reside in a block are marked as outdated/erased, then the block itself can
+; then be erased to reclaim space.
+
+; Blocks start with their own header to indicate that they constitute a valid
+; block containing files, and to additionally indicate their 'purpose'. A block
+; may be assigned a specific purpose to reserve it for specific types of file,
+; so that files that are more permanent in mutability are not stored in the same
+; block as files that are more ephemeral; thereby preventing cases where a block
+; cannot be erased if it mostly contains files that were very quickly erased but
+; also contains a limited number of files that are unlikely to be erased or
+; updated.
+
+; Block header byte layout:
+;    0     1     2     3     4     5     6     7
+; +===============================================+	"DCFS" = Magic number
+; | 'D' | 'C' | 'F' | 'S' | V V | P P | $00 | $00 |	V = Version
+; +===============================================+	P = Purpose
+
+; File header byte layout:
+;    0     1     2     3     4     5     6     7
+; +===============================================+	'F' = File magic number
+; | 'F' | S S | A A | A A | T T | C C | Z Z | Z Z |	S = States bit field
+; +===============================================+	A = Mode author ID
+;							T = Type ID
+;							C = Checksum
+;							Z = Size
