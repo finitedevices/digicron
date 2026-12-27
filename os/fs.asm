@@ -58,7 +58,7 @@ BLOCK_H_MAGIC	= $00			; Magic number
 BLOCK_H_VERSION	= $04			; Version number
 BLOCK_H_PURPOSE	= $05			; Assigned purpose
 
-; Block purposes (bit field)
+; Block purposes (enum)
 BLOCK_P_GENERAL	= $00			; General file storage
 BLOCK_P_STATE	= $01			; System state storage
 BLOCK_P_CONFIG	= $02			; Configuration storage
@@ -80,6 +80,7 @@ FILE_H_SIZE16	= $07			; Size / 16 for current entry
 ; File header size constant
 FILE_H_SIZE	= $08
 
+; File states (bit field)
 FILE_S_CURRENT	= $01			; Clear if file is deleted
 FILE_S_COMMIT	= $02			; Clear if file is committed
 FILE_S_CONTINUE	= $04			; Clear if file continues in another blk
