@@ -27,7 +27,7 @@
 ; Block header byte layout:
 ;    0     1     2     3     4     5     6     7
 ; +===============================================+	"DCFS" = Magic number
-; | 'D' | 'C' | 'F' | 'S' | V V | P P | $00 | $00 |	V = Version
+; | 'D' | 'C' | 'F' | 'S' | V V | P P | $FF | $FF |	V = Version
 ; +===============================================+	P = Purpose
 
 ; File header byte layout:
@@ -48,7 +48,7 @@
 ; accordingly to indicate overflowing data.
 
 ; Filesystem block count
-BLOCK_COUNT	= 24
+BLOCK_COUNT	= 6
 
 ; Block size constant
 BLOCK_SIZE	= $1000
