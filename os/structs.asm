@@ -35,6 +35,37 @@ TDELTA_MINUTE	= $05
 TDELTA_SECOND	= $06
 TDELTA_TICK	= $07
 
+; Block header
+; SIZE:		$08
+BLOCK_H_MAGIC	= $00			; Magic number
+BLOCK_H_VERSION	= $04			; Version number
+BLOCK_H_PURPOSE	= $05			; Assigned purpose
+
+; Block header size constant
+BLOCK_H_SIZE	= $08
+
+; File header
+; SIZE:		$08
+FILE_H_MAGIC	= $00			; Magic number
+FILE_H_STATES	= $01			; States bit field
+FILE_H_AUTHOR	= $02			; Mode author ID
+FILE_H_TYPE	= $04			; File type ID
+FILE_H_CONTINUE	= $05			; Continuation block index
+FILE_H_CHECKSUM	= $06			; Checksum
+FILE_H_SIZE16	= $07			; Size / 16 for current entry
+
+; File header size constant
+FILE_H_SIZE	= $08
+
+; Float value offsets
+; SIZE:		$08
+FLOAT_M		= $00			; Mantissa
+FLOAT_E		= $06			; Exponent
+FLOAT_S		= $07			; States bit field
+
+; Float value size constant
+FLOAT_SIZE	= $08
+
 ; Mode info
 ; SIZE:		$10
 MODE_I_NAME	= $00			; Mode display name (string)

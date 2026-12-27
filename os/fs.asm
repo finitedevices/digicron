@@ -53,32 +53,12 @@ BLOCK_COUNT	= 6
 ; Block size constant
 BLOCK_SIZE	= $1000
 
-; Block header value offsets
-BLOCK_H_MAGIC	= $00			; Magic number
-BLOCK_H_VERSION	= $04			; Version number
-BLOCK_H_PURPOSE	= $05			; Assigned purpose
-
 ; Block purposes (enum)
 BLOCK_P_GENERAL	= $00			; General file storage
 BLOCK_P_STATE	= $01			; System state storage
 BLOCK_P_CONFIG	= $02			; Configuration storage
 BLOCK_P_MODE	= $03			; Mode code storage
 BLOCK_P_EPHEM	= $04			; Ephemeral file storage
-
-; Block header size constant
-BLOCK_H_SIZE	= $08
-
-; File header value offsets
-FILE_H_MAGIC	= $00			; Magic number
-FILE_H_STATES	= $01			; States bit field
-FILE_H_AUTHOR	= $02			; Mode author ID
-FILE_H_TYPE	= $04			; File type ID
-FILE_H_CONTINUE	= $05			; Continuation block index
-FILE_H_CHECKSUM	= $06			; Checksum
-FILE_H_SIZE16	= $07			; Size / 16 for current entry
-
-; File header size constant
-FILE_H_SIZE	= $08
 
 ; File states (bit field)
 FILE_S_CURRENT	= $01			; Clear if file is deleted

@@ -8,14 +8,6 @@
 ; +===============================================+	S = States bit field
 ;  10^0  10^2  10^4  10^6  10^8  10^10
 
-; Float value offsets
-FLOAT_M		= $00			; Mantissa
-FLOAT_E		= $06			; Exponent
-FLOAT_S		= $07			; States bit field
-
-; Float value size constant
-FLOAT_SIZE	= $08
-
 ; Float states (bit field)
 FLOAT_S_MNEG	= $01			; Set if mantissa is negative
 FLOAT_S_ENEG	= $02			; Set if exponent is negative
