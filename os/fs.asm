@@ -59,8 +59,261 @@ BLOCK_P_STATE	= $01			; System state storage
 BLOCK_P_CONFIG	= $02			; Configuration storage
 BLOCK_P_MODE	= $03			; Mode code storage
 BLOCK_P_EPHEM	= $04			; Ephemeral file storage
+BLOCK_P_ANY	= $FF			; Special value to find any block
 
 ; File states (bit field)
 FILE_S_CURRENT	= $01			; Clear if file is deleted
 FILE_S_COMMIT	= $02			; Clear if file is committed
 FILE_S_CONTINUE	= $04			; Clear if file continues in another blk
+
+!zone	block_isvalid
+; Check if the specified block contains a valid header. If it does, then C will
+; be set.
+; INPUT:	FLASH_BLKIDX = Index of block to check the validity of
+; OUTPUT:	C = Set if block contains a valid header, clear otherwise
+;		GP0 = Version number of block (if valid) (LSB) and block's
+;		assigned purpose (if valid) (MSB)
+;		FLASH_BLKPTR = Pointer to first byte after block's header (if
+;		valid); otherwise set to 0
+;		A, Y, GP1 = Trashed
+block_isvalid
+	stz	FLASH_BLKPTR		; Set block pointer to 0
+	stz	FLASH_BLKPTR + 1
+
+	lda	#<FLASH_WINDOW		; Use GP1 as pointer to flash window
+	sta	GP1
+	lda	#>FLASH_WINDOW
+	sta	GP1 + 1
+
+	ldy	#BLOCK_H_MAGIC		; Compare first 4 bytes of magic number
+	lda	(GP1),y
+	cmp	#'D'
+	bne	.invalid
+	iny
+	lda	(GP1),y
+	cmp	#'C'
+	bne	.invalid
+	iny
+	lda	(GP1),y
+	cmp	#'F'
+	bne	.invalid
+	iny
+	lda	(GP1),y
+	cmp	#'S'
+	bne	.invalid
+
+	ldy	#BLOCK_H_VERSION	; Store version number in GP0 LSB
+	lda	(GP1),y
+	sta	GP0
+
+	ldy	#BLOCK_H_PURPOSE	; Store purpose in GP0 MSB
+	lda	(GP1),y
+	sta	GP0 + 1
+
+	lda	#BLOCK_H_SIZE		; Set block pointer to after header
+	sta	FLASH_BLKPTR
+
+	sec
+	rts
+
+.invalid
+	clc
+	rts
+
+!zone	block_findvalid
+; Find the first valid block, inclusive of the current value of FLASH_BLKIDX
+; (meaning that if FLASH_BLKIDX points to a valid block, it will remain
+; unchanged), matching the block purpose in A.
+; INPUT:	A = Purpose of block to match (or BLOCK_P_ANY if not required)
+;		FLASH_BLKIDX = Index of the first block to check when finding
+;		a valid block
+; OUTPUT:	C = Set if unable to find a valid block
+;		FLASH_BLKIDX = Index of the the first valid block found (if
+;		found)
+;		FLASH_BLKPTR = Pointer to first byte after found valid block's
+;		header (if found)
+;		GP0 = Version number of found valid block (if found) (LSB) and
+;		found valid block's assigned purpose (if found) (MSB)
+;		A, X, Y, GP1, GP2 = Trashed
+block_findvalid
+	sta	GP2			; Store purpose to match in GP2
+
+	ldx	#0			; Use X as attempt counter
+
+.loop
+	jsr	block_isvalid		; Check if block is valid
+	bcc	.next			; If not then go to next block
+
+	lda	GP2			; Get purpose to match
+	cmp	#$FF			; If matching any purpose
+	beq	.found			; Then report found block
+	cmp	GP0 + 1			; If = valid block's purpose
+	bne	.not_found		; Then report found block
+
+.found
+	clc
+	rts
+
+.next
+	cpx	#BLOCK_COUNT		; If attempts >= block count
+	bcs	.not_found		; Then report unable to find valid block
+
+	inc	FLASH_BLKIDX		; Move onto next block
+
+	bra	.loop
+
+.not_found
+	sec
+	rts
+
+!zone	block_canerase
+; Determine if the specified block can be erased; that is, it does not contain
+; any file entries that are considered current.
+; INPUT:	FLASH_BLKIDX = Index of block to determine if can erase
+; OUTPUT:	C = Set if block can be erased
+;		A, Y, GP0, GP1 = Trashed
+block_canerase
+	jsr	block_isvalid		; Check block header is valid
+	bcc	.can_erase		; If is invalid then can erase block
+
+	lda	FLASH_WINDOW + FILE_H_MAGIC
+	cmp	#'F'			; If first file exists then check files
+	beq	.loop
+	cmp	#'C'			; If first file is continuation then chk
+	beq	.loop
+
+	bra	.can_erase		; Otherwise can erase block
+
+.loop
+	jsr	file_iscurrent		; Check if file entry is current
+	bcs	.cannot_erase		; If so then cannot erase block
+
+	jsr	file_nextblkentry	; Get next file entry
+	bcs	.can_erase		; If does not exist then can erase block
+
+	bra	.loop
+
+.can_erase
+	sec
+	rts
+
+.cannot_erase
+	clc
+	rts
+
+!zone	file_iscurrent
+; Check if the specified file entry is current, in that it has been committed,
+; and has not been deleted or superseded by another file entry. If it is, then C
+; will be set.
+; INPUT:	FLASH_BLKPTR = Pointer to first byte in block where the file
+;		entry's header resides
+;		FLASH_BLKIDX = Index of block file entry resides in
+; OUTPUT:	C = Set if file entry is current
+;		A = Trashed
+file_iscurrent
+	lda	FLASH_WINDOW + FILE_H_STATES
+	and	#FILE_S_COMMIT		; Check file commit bit
+	bne	.not_current		; If still set then file is not current
+
+	lda	FLASH_WINDOW + FILE_H_STATES
+	and	#FILE_S_CURRENT		; Check file current bit
+	beq	.not_current		; If not yet set then file is current
+
+	sec
+	rts
+
+.not_current
+	clc
+	rts
+
+!zone	file_nextblkentry
+; Go to the next file entry in the specified block. If FLASH_BLKPTR is set to
+; the byte after the block header and no file entry is present, then
+; FLASH_BLKPTR will be returned as is with C set. Otherwise, this routine will
+; find the next file entry location after the one pointed to by FLASH_BLKPTR,
+; and clear C if a file entry exists there. When C is unset, then FLASH_BLKPTR
+; points to the next vacant space for a new file entry to be created.
+; INPUT:	FLASH_BLKPTR = Pointer to current file entry location in block
+;		FLASH_BLKIDX = Index of block to find next file entry inside
+; OUTPUT:	C = Set if no file entry exists
+;		FLASH_BLKPTR = Pointer to next file entry location in block
+;		FLASH_BLKIDX = Kept
+;		GP0 = Count of bytes remaining in block from current
+;		location onwards (if no file entry is present); trashed
+;		otherwise
+;		A = Trashed
+file_nextblkentry
+	lda	FLASH_WINDOW + FILE_H_MAGIC
+	cmp	#'F'			; If valid file then go to next file
+	beq	.valid
+	cmp	#'C'			; If valid continuation then go to next
+	beq	.valid
+
+	sec
+
+.invalid
+	lda	#<BLOCK_SIZE		; Subtract block pointer from block size
+	sbc	FLASH_BLKPTR		; to get remaining bytes in block
+	sta	GP0
+
+	lda	#>BLOCK_SIZE		; Subtract carried result into MSB
+	sbc	FLASH_BLKPTR + 1
+	sta	GP0 + 1
+
+	sec
+	rts
+
+.valid
+	lda	FLASH_WINDOW + FILE_H_SIZE16
+	sta	GP0			; Store file size / 16 in GP0
+	stz	GP0 + 1
+
+	asl	GP0			; Multiply size by 16 to get entry size
+	rol	GP0 + 1			; in bytes
+	asl	GP0
+	rol	GP0 + 1
+	asl	GP0
+	rol	GP0 + 1
+	asl	GP0
+	rol	GP0 + 1
+
+	clc
+
+	lda	GP0			; Add file header size to data size so
+	adc	#<FILE_H_SIZE		; GP0 contains count of bytes to skip
+	sta	GP0
+
+	lda	GP1			; Add carried result into MSB
+	adc	#>FILE_H_SIZE
+	sta	GP1
+
+	clc
+
+	lda	FLASH_BLKPTR		; Add count of bytes to skip to pointer
+	adc	GP0
+	sta	FLASH_BLKPTR
+
+	lda	FLASH_BLKPTR + 1	; Add carried result into MSB
+	adc	GP0 + 1
+	sta	FLASH_BLKPTR + 1
+	cmp	#>BLOCK_SIZE		; If MSB >= block size MSB
+	bcs	.end_of_block		; Then is invalid
+
+	lda	FLASH_WINDOW + FILE_H_MAGIC
+	cmp	#'F'			; If valid file then is found
+	beq	.found
+	cmp	#'C'			; If valid continuation then is found
+	beq	.found
+
+	bra	.invalid
+
+.found
+	clc
+	rts
+
+.end_of_block
+	stz	GP0			; Report no bytes remaining in block
+	stz	GP0 + 1
+
+	sec
+	rts
