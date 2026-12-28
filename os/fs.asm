@@ -121,33 +121,29 @@ block_isvalid
 	rts
 
 !zone	block_findvalid
-; Find the first valid block, inclusive of the current value of FLASH_BLKIDX
+; Find the first valid block, from the current value of FLASH_BLKIDX onwards
 ; (meaning that if FLASH_BLKIDX points to a valid block, it will remain
 ; unchanged), matching the block purpose in A.
-; INPUT:	A = Purpose of block to match (or BLOCK_P_ANY if not required)
+; INPUT:	X = Purpose of block to match (or BLOCK_P_ANY if not required)
 ;		FLASH_BLKIDX = Index of the first block to check when finding
 ;		a valid block
 ; OUTPUT:	C = Set if unable to find a valid block
 ;		FLASH_BLKIDX = Index of the the first valid block found (if
-;		found)
+;		found); trashed otherwise
 ;		FLASH_BLKPTR = Pointer to first byte after found valid block's
 ;		header (if found)
 ;		GP0 = Version number of found valid block (if found) (LSB) and
 ;		found valid block's assigned purpose (if found) (MSB)
-;		A, X, Y, GP1, GP2 = Trashed
+;		A, Y, GP1 = Trashed
+;		X = Kept
 block_findvalid
-	sta	GP2			; Store purpose to match in GP2
-
-	ldx	#0			; Use X as attempt counter
-
 .loop
 	jsr	block_isvalid		; Check if block is valid
 	bcc	.next			; If not then go to next block
 
-	lda	GP2			; Get purpose to match
-	cmp	#$FF			; If matching any purpose
+	cpx	#$FF			; If matching any purpose
 	beq	.found			; Then report found block
-	cmp	GP0 + 1			; If = valid block's purpose
+	cpx	GP0 + 1			; If match purpose = that of valid block
 	bne	.not_found		; Then report found block
 
 .found
@@ -155,10 +151,11 @@ block_findvalid
 	rts
 
 .next
-	cpx	#BLOCK_COUNT		; If attempts >= block count
+	lda	FLASH_BLKIDX		; Get current block index
+	inc				; Increment index
+	cmp	#BLOCK_COUNT		; If incremented index >= block count
 	bcs	.not_found		; Then report unable to find valid block
-
-	inc	FLASH_BLKIDX		; Move onto next block
+	sta	FLASH_BLKIDX		; Store back into current index
 
 	bra	.loop
 
@@ -188,7 +185,7 @@ block_canerase
 	jsr	file_iscurrent		; Check if file entry is current
 	bcs	.cannot_erase		; If so then cannot erase block
 
-	jsr	file_nextblkentry	; Get next file entry
+	jsr	file_nextentry		; Get next file entry
 	bcs	.can_erase		; If does not exist then can erase block
 
 	bra	.loop
@@ -226,7 +223,7 @@ file_iscurrent
 	clc
 	rts
 
-!zone	file_nextblkentry
+!zone	file_nextentry
 ; Go to the next file entry in the specified block. If FLASH_BLKPTR is set to
 ; the byte after the block header and no file entry is present, then
 ; FLASH_BLKPTR will be returned as is with C set. Otherwise, this routine will
@@ -237,12 +234,12 @@ file_iscurrent
 ;		FLASH_BLKIDX = Index of block to find next file entry inside
 ; OUTPUT:	C = Set if no file entry exists
 ;		FLASH_BLKPTR = Pointer to next file entry location in block
-;		FLASH_BLKIDX = Kept
 ;		GP0 = Count of bytes remaining in block from current
 ;		location onwards (if no file entry is present); trashed
 ;		otherwise
 ;		A = Trashed
-file_nextblkentry
+;		FLASH_BLKIDX = Kept
+file_nextentry
 	lda	FLASH_WINDOW + FILE_H_MAGIC
 	cmp	#'F'			; If valid file then go to next file
 	beq	.valid
@@ -283,9 +280,9 @@ file_nextblkentry
 	adc	#<FILE_H_SIZE		; GP0 contains count of bytes to skip
 	sta	GP0
 
-	lda	GP1			; Add carried result into MSB
+	lda	GP0 + 1			; Add carried result into MSB
 	adc	#>FILE_H_SIZE
-	sta	GP1
+	sta	GP0 + 1
 
 	clc
 
@@ -315,5 +312,63 @@ file_nextblkentry
 	stz	GP0			; Report no bytes remaining in block
 	stz	GP0 + 1
 
+	sec
+	rts
+
+!zone	file_findfree
+; Find free block space where a new file entry of a specified size can be
+; created. If there is no current free space large enough to admit the file
+; entry, then C will be set, indicating that blocks may need to be erased in
+; order to create space (C may also be set when no valid blocks have been
+; created yet).
+; INPUT:	X = Purpose of block where file entry is to be created
+;		GP0 = Desired file entry byte size (including file header size)
+; OUTPUT:	C = Set if flash storage is too full to admit file entry of
+;		specified size (block erasure must be performed if not already
+;		completed)
+;		FLASH_BLKPTR = Pointer to location in block where new file entry
+;		can be created (if space found)
+;		FLASH_BLKIDX = Index of block where new file entry can be
+;		created (if space found)
+;		A, Y, GP0-2 = Trashed
+; VARIABLES:	GP2 = Saved desired file entry size
+file_findfree
+	stz	FLASH_BLKIDX		; Set current block index to start
+
+	lda	GP0			; Save desired file entry size into GP2
+	sta	GP2
+	lda	GP0 + 1
+	sta	GP2 + 1
+
+.block_loop
+	jsr	block_findvalid		; Find next valid block matching purpose
+	bcs	.no_space		; If none found then report no space
+
+.entry_loop
+	jsr	file_nextentry		; Keep finding next entry until vacant
+	bcc	.entry_loop		; space found
+
+	lda	GP0 + 1			; Get available size MSB
+	cmp	GP2 + 1			; Compare to desired size MSB
+	bcc	.next_block		; If less than then find next block
+	bne	.found			; If greater than then report found
+	lda	GP0			; Get available size LSB
+	cmp	GP2			; Compare to desired size LSB
+	bcc	.next_block		; If less than then find next block
+
+.found
+	clc
+	rts
+
+.next_block
+	lda	FLASH_BLKIDX		; Get current block index
+	inc				; Increment index
+	cmp	#BLOCK_COUNT		; If incremented index >= block count
+	bcs	.no_space		; Then report no space
+	sta	FLASH_BLKIDX		; Store back into current index
+
+	bra	.block_loop
+
+.no_space
 	sec
 	rts
