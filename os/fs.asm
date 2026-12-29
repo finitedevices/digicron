@@ -219,6 +219,9 @@ block_erase
 	sta	FLASH_OUT
 	stx	FLASH_OUT + 1		; Store purpose in header
 
+	lda	#FLASH_C_WRITE		; Write to header
+	sta	FLASH_COMMAND
+
 	lda	#BLOCK_H_MAGIC		; Set block pointer to start of magic
 	sta	FLASH_BLKPTR		; number
 
@@ -230,6 +233,9 @@ block_erase
 	sta	FLASH_OUT + 2
 	lda	#'S'
 	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write to header
+	sta	FLASH_COMMAND
 
 	lda	#BLOCK_H_SIZE		; Set block pointer to after header
 	sta	FLASH_BLKPTR
