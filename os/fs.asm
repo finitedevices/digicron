@@ -73,6 +73,42 @@ FILE_S_CONTINUE	= $04			; Clear if file continues in another blk
 FLASH_C_WRITE	= $01			; Write bytes from FLASH_OUT
 FLASH_C_ERASE	= $02			; Erase block at FLASH_BLKIDX
 
+!zone	flash_fwdout
+; Advance the flash block pointer forward by 4 bytes.
+; INPUT:	None
+; OUTPUT:	None
+;		A = Trashed
+flash_fwdout
+	clc
+
+	lda	FLASH_BLKPTR		; Add 4 to advance block pointer
+	adc	#4
+	sta	FLASH_BLKPTR
+
+	lda	FLASH_BLKPTR + 1	; Add carried result into MSB
+	adc	#0
+	sta	FLASH_BLKPTR
+
+	rts
+
+!zone	flash_fwdwindow
+; Advance the flash block pointer forward by 16 bytes.
+; INPUT:	None
+; OUTPUT:	None
+;		A = Trashed
+flash_fwdwindow
+	clc
+
+	lda	FLASH_BLKPTR		; Add 16 to advance block pointer
+	adc	#16
+	sta	FLASH_BLKPTR
+
+	lda	FLASH_BLKPTR + 1	; Add carried result into MSB
+	adc	#0
+	sta	FLASH_BLKPTR
+
+	rts
+
 !zone	block_isvalid
 ; Check if the specified block contains a valid header. If it does, then C will
 ; be set.
@@ -177,8 +213,9 @@ block_canerase
 	bra	.can_erase		; Otherwise can erase block
 
 .loop
-	jsr	file_iscurrent		; Check if file entry is current
-	bcs	.cannot_erase		; If so then cannot erase block
+	lda	FLASH_WINDOW + FILE_H_STATES
+	and	#FILE_S_CURRENT		; Check file current bit
+	bne	.cannot_erase		; If set then cannot erase block
 
 	jsr	file_nextentry		; Get next file entry
 	bcs	.can_erase		; If does not exist then can erase block
@@ -219,7 +256,11 @@ block_erase
 	sta	FLASH_OUT
 	stx	FLASH_OUT + 1		; Store purpose in header
 
-	lda	#FLASH_C_WRITE		; Write to header
+	lda	#$FF			; Store all bits set in reserved bytes
+	sta	FLASH_OUT + 2		; of header
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 4-7 to header
 	sta	FLASH_COMMAND
 
 	lda	#BLOCK_H_MAGIC		; Set block pointer to start of magic
@@ -234,7 +275,7 @@ block_erase
 	lda	#'S'
 	sta	FLASH_OUT + 3
 
-	lda	#FLASH_C_WRITE		; Write to header
+	lda	#FLASH_C_WRITE		; Write bytes 0-3 to header
 	sta	FLASH_COMMAND
 
 	lda	#BLOCK_H_SIZE		; Set block pointer to after header
@@ -275,31 +316,6 @@ block_erasefirst
 
 .not_found
 	sec
-	rts
-
-!zone	file_iscurrent
-; Check if the specified file entry is current, in that it has been committed,
-; and has not been deleted or superseded by another file entry. If it is, then C
-; will be set.
-; INPUT:	FLASH_BLKPTR = Pointer to first byte in block where the file
-;		entry's header resides
-;		FLASH_BLKIDX = Index of block file entry resides in
-; OUTPUT:	C = Set if file entry is current
-;		A = Trashed
-file_iscurrent
-	lda	FLASH_WINDOW + FILE_H_STATES
-	and	#FILE_S_COMMIT		; Check file commit bit
-	bne	.not_current		; If still set then file is not current
-
-	lda	FLASH_WINDOW + FILE_H_STATES
-	and	#FILE_S_CURRENT		; Check file current bit
-	beq	.not_current		; If not yet set then file is current
-
-	sec
-	rts
-
-.not_current
-	clc
 	rts
 
 !zone	file_nextentry
@@ -451,4 +467,237 @@ file_findfree
 
 .no_space
 	sec
+	rts
+
+!zone	file_newentry
+; Create a new file entry with a specified file type and size.
+; INPUT:	C = Set if file entry is continuation of another file entry;
+;		clear for starting file entry
+;		X = Purpose of block to store file in
+;		GP0 = Desired file contents size (excluding file header size)
+;		GP1 = Type of file to create
+;		GP2 = Author ID of mode the file is originating from
+; OUTPUT:	C = Set if unable to create new file entry
+file_newentry
+	php				; Save continuation flag to stack
+
+	lda	GP1			; Save file type to stack
+	pha
+
+	clc
+
+	lda	GP0			; Add file header size and round to next
+	adc	#FILE_H_SIZE + 15	; multiple of 16
+	and	#$F0
+	sta	GP0
+	pha				; Also save LSB to stack
+
+	lda	GP0 + 1			; Add carried result into MSB
+	adc	#0
+	sta	GP0 + 1
+	pha				; Also save MSB to stack
+
+	clc
+
+	lda	GP0			; Add block header size to total size
+	adc	#BLOCK_H_SIZE
+
+	lda	GP0 + 1			; Add carried result into MSB
+	adc	#0
+	cmp	#>BLOCK_SIZE		; Check if exceeds block size
+	bcs	.no_space		; If so then report no space
+
+	jsr	file_findfree		; Find free space in flash
+	bcc	.found_space		; If none found then try erasing a block
+
+	stz	FLASH_BLKIDX		; Set current block index to start
+
+	jsr	block_erasefirst	; Erase first block that can be erased
+	bcc	.found_space		; If none found then report no space
+
+.no_space
+	pla				; Drop saved stack items
+	pla
+	pla
+	pha
+
+	sec
+	rts
+
+.found_space
+	pla				; Restore file size from stack
+	sta	GP0 + 1
+	pla
+	sta	GP0
+
+	pla				; Restore file type from stack
+	sta	GP1
+
+	lda	#'F'			; Store magic number in header
+	sta	FLASH_OUT
+
+	plp				; Restore continuation flag from stack
+	bcc	.store_states
+
+	lda	#'C'			; Store continuation magic instead
+	sta	FLASH_OUT
+
+.store_states
+	lda	#$FF			; Store unset states bit field in header
+	sta	FLASH_OUT + 1
+
+	lda	GP2			; Store mode author ID in header
+	sta	FLASH_OUT + 2
+	lda	GP2 + 1
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 0-3 to header
+	sta	FLASH_COMMAND
+
+	jsr	flash_fwdout		; Advance block pointer by 4 bytes
+
+	lda	GP1			; Store file type in header
+	sta	FLASH_OUT
+
+	lda	#$FF			; Store unset continuation block index
+	sta	FLASH_OUT + 1		; and checksum in header
+	sta	FLASH_OUT + 2
+
+	lsr	GP0 + 1			; Divide file size by 16
+	ror	GP0
+	lsr	GP0 + 1
+	ror	GP0
+	lsr	GP0 + 1
+	ror	GP0
+	lsr	GP0 + 1
+	ror	GP0
+
+	lda	GP0			; Store file size / 16 in header
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 4-7 to header
+	sta	FLASH_COMMAND
+
+	jsr	flash_fwdout		; Advance block pointer by 4 bytes
+
+	clc
+	rts
+
+!zone	file_checksum
+; Compute the checksum for the specified file entry based on its data.
+; INPUT:	FLASH_BLKPTR = Pointer to location in block at the start of the
+;		file entry to compute the checksum of
+;		FLASH_BLKIDX = Index of block where file entry to compute the
+;		checksum of resides
+; OUTPUT:	C = Set if computed checksum matches that claimed in file
+;		entry's header
+;		X = Computed checksum of file entry
+;		A, Y, GP0, GP1, FLASH_BLKPTR = Trashed
+file_checksum
+	lda	FLASH_WINDOW + FILE_H_SIZE16
+	sta	GP0			; Store file size / 16 into GP0 LSB
+
+	lda	FLASH_WINDOW + FILE_H_CHECKSUM
+	sta	GP0 + 1			; Store claimed checksum into GP0 MSB
+
+	clc
+
+	lda	FLASH_BLKPTR		; Skip over file header by adding size
+	adc	#FILE_H_SIZE		; to block pointer
+	sta	FLASH_BLKPTR
+
+	lda	FLASH_BLKPTR + 1	; Add carried result to MSB
+	adc	#0
+	sta	FLASH_BLKPTR + 1
+
+	ldx	#0			; Use X as checksum accumulator
+
+	lda	#<FLASH_WINDOW		; Use GP1 as base pointer into flash
+	sta	GP1			; window
+	lda	#>FLASH_WINDOW
+	sta	GP1 + 1
+
+.file_loop
+	ldy	#0			; Use Y as window byte index
+
+.window_loop
+	clc
+	txa
+	adc	(GP1),y			; Increment X by byte from flash window
+	tax
+	iny
+
+	cpy	#16			; Repeat for 16 bytes
+	bcc	.window_loop
+
+	lda	GP0			; If size still > 0 then advance window
+	beq	.done			; by 16 bytes
+
+	dec	GP0			; Decrement size by 1 (16 bytes)
+
+	jsr	flash_fwdwindow		; Advance block pointer by 16 bytes
+
+	bra	.file_loop
+
+.done
+	cpx	GP0 + 1			; Compare computed to claimed checksum
+	bne	.no_match
+
+	sec
+	rts
+
+.no_match
+	clc
+	rts
+
+!zone	file_commit
+; Mark the specified file entry as committed, calculating the checksum.
+; INPUT:	FLASH_BLKPTR = Pointer to location in block at the start of the
+;		file entry to commit
+;		FLASH_BLKIDX = Index of block where file entry to commit resides
+; OUTPUT:	None
+file_commit
+	lda	FLASH_BLKPTR		; Save current block pointer to stack
+	pha
+	lda	FLASH_BLKPTR + 1
+	pha
+
+	jsr	file_checksum		; Compute file checksum
+
+	pla				; Restore block pointer from stack
+	sta	FLASH_BLKPTR + 1
+	pla
+	sta	FLASH_BLKPTR
+
+	lda	FLASH_WINDOW		; Copy magic number
+	sta	FLASH_OUT
+
+	lda	FLASH_WINDOW + 1	; Copy states bit field
+	and	#!FILE_S_COMMIT		; Clear commit bit in states bit field
+	sta	FLASH_OUT + 1
+
+	lda	FLASH_WINDOW + 2	; Copy author ID
+	sta	FLASH_OUT + 2
+	lda	FLASH_WINDOW + 3
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 0-3 to header
+	sta	FLASH_COMMAND
+
+	jsr	flash_fwdout		; Advance block pointer by 4 bytes
+
+	lda	FLASH_WINDOW		; Copy file type
+	sta	FLASH_OUT
+
+	lda	FLASH_WINDOW + 1	; Copy continuation block index
+	sta	FLASH_OUT + 1
+
+	stx	FLASH_OUT + 2		; Store computed file checksum
+
+	lda	FLASH_WINDOW + 3	; Copy file size / 16
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 4-7 to header
+	sta	FLASH_COMMAND
+
 	rts
