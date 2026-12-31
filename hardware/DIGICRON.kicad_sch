@@ -5872,6 +5872,180 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Switch:SW_Push_45deg"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "SW"
+				(at 3.048 1.016 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "SW_Push_45deg"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SW_Push_45deg_0_1"
+				(polyline
+					(pts
+						(xy -2.54 2.54) (xy -1.524 1.524) (xy -1.524 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -1.1684 1.1684)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 2.54) (xy 2.54 -0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 2.032 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.143 -1.1938)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -1.524) (xy 2.54 -2.54) (xy 2.54 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 0)
+					(length 0)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -2.54 180)
+					(length 0)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "TPS61023:TPS61023DRLR"
 			(pin_names
 				(offset 0.254)
@@ -7388,7 +7562,7 @@
 	)
 	(text "Accelerometer"
 		(exclude_from_sim no)
-		(at 68.58 219.71 0)
+		(at 68.58 217.424 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -7478,7 +7652,7 @@
 	)
 	(text "I^{2}C pins can be\nreassigned"
 		(exclude_from_sim no)
-		(at 20.828 56.642 0)
+		(at 28.448 56.642 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7644,6 +7818,18 @@
 		)
 		(uuid "ecb3dc00-1c25-4ad2-ac81-358ccec1875a")
 	)
+	(text "Keypad switch matrix"
+		(exclude_from_sim no)
+		(at 242.57 192.532 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+				(thickness 0.3048)
+				(bold yes)
+			)
+		)
+		(uuid "f0fd6590-a9c0-415e-b76f-e8309c89e0a0")
+	)
 	(text "Capacitors to be X5R/X7R\nceramic, min 25 V rating"
 		(exclude_from_sim no)
 		(at 225.298 36.322 0)
@@ -7656,7 +7842,7 @@
 	)
 	(text "Microcontroller unit (SoM)\nnRF52840"
 		(exclude_from_sim no)
-		(at 68.58 26.416 0)
+		(at 76.2 26.416 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -7683,6 +7869,18 @@
 		(uuid "010014ba-ba30-4df1-84fa-6cdf04a44554")
 	)
 	(junction
+		(at 246.38 254)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "060f68be-81b5-413c-9240-a3eb5ac88379")
+	)
+	(junction
+		(at 228.6 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "08318c59-9f77-4505-a598-8247aceecc74")
+	)
+	(junction
 		(at 297.18 127)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7707,6 +7905,12 @@
 		(uuid "1142c449-be45-4c83-905f-162a84a9122f")
 	)
 	(junction
+		(at 233.68 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "138b4cbd-b95b-4a1a-90e5-5dadeee76c61")
+	)
+	(junction
 		(at 205.74 143.51)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7723,6 +7927,24 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1aea6501-8638-456f-a772-a7e11f2b4108")
+	)
+	(junction
+		(at 233.68 254)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1d8c6ad7-41d4-4e4a-bbf5-77e680b041f2")
+	)
+	(junction
+		(at 215.9 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e7d904d-1f74-4cb0-9d0c-442588e67528")
+	)
+	(junction
+		(at 241.3 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1fc67ba8-7c3c-495e-b4a8-3a1dd3f366b3")
 	)
 	(junction
 		(at 229.87 43.18)
@@ -7761,6 +7983,12 @@
 		(uuid "3cb49f7d-0d26-44a1-af4f-180f8eb5b2ee")
 	)
 	(junction
+		(at 233.68 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3f50220e-8d58-4976-9689-b18130f3aad7")
+	)
+	(junction
 		(at 165.1 203.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7773,10 +8001,28 @@
 		(uuid "4890b857-a991-4516-99fb-a8c0b7a023a4")
 	)
 	(junction
+		(at 259.08 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "49e4273b-9230-446e-872a-ca8b0d423404")
+	)
+	(junction
+		(at 254 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4b223e3a-845d-4b4d-af1a-f6dbfb8ca5f5")
+	)
+	(junction
 		(at 248.92 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4d9cec9b-9ad1-4d01-a673-a56ad597e68b")
+	)
+	(junction
+		(at 215.9 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4fca9d93-da07-42c5-bf96-832ccc31e183")
 	)
 	(junction
 		(at 185.42 132.08)
@@ -7809,16 +8055,28 @@
 		(uuid "59d5a8ef-1bcf-4fe3-94c1-66ede8c89eda")
 	)
 	(junction
-		(at 30.48 60.96)
+		(at 38.1 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5df4abf1-b80a-4dbe-ba94-f226967dd1d5")
+	)
+	(junction
+		(at 228.6 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5f96e756-0fe0-49a0-8cb4-5d99669ce461")
 	)
 	(junction
 		(at 157.48 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "64ac70af-6371-42ac-9fec-2ae682549c5b")
+	)
+	(junction
+		(at 215.9 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "679e5cb0-00fb-4286-b4de-66322bd19aff")
 	)
 	(junction
 		(at 209.55 76.2)
@@ -7833,10 +8091,22 @@
 		(uuid "70d722ef-539c-4064-976f-694602adf515")
 	)
 	(junction
+		(at 246.38 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7109ea76-3ca3-4c0c-bad1-5fa3624eea83")
+	)
+	(junction
 		(at 220.98 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "75022f1a-d8b2-43ed-b980-54494953753e")
+	)
+	(junction
+		(at 254 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7a7fd68a-f2a1-4071-9c0d-6baaeca9d4e8")
 	)
 	(junction
 		(at 220.98 76.2)
@@ -7857,6 +8127,24 @@
 		(uuid "877b19de-5a87-4dcf-ab82-8577c33772ce")
 	)
 	(junction
+		(at 228.6 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b01ad25-511b-41a9-92cb-37a3ac051928")
+	)
+	(junction
+		(at 259.08 254)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b4ac671-b940-4fdf-b54d-d1b42e4608a2")
+	)
+	(junction
+		(at 241.3 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8df76f66-1aa1-4f87-b07d-744a07f2b977")
+	)
+	(junction
 		(at 297.18 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7873,6 +8161,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "98cca4d6-63a5-41ed-bb79-f7b9a10ebccc")
+	)
+	(junction
+		(at 233.68 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b71afde-0b9e-4cb4-aca0-01ce2c622a96")
 	)
 	(junction
 		(at 251.46 175.26)
@@ -7917,6 +8211,18 @@
 		(uuid "b86e301f-d641-4552-97cc-e075795f46cb")
 	)
 	(junction
+		(at 259.08 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ba59e1b3-5be4-4fc3-a2ab-2b03de440fe7")
+	)
+	(junction
+		(at 246.38 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bb2314d6-1e55-40d7-83f6-abb911f5d491")
+	)
+	(junction
 		(at 154.94 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7927,6 +8233,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "be5a1168-8025-441e-8456-6eec43c93f78")
+	)
+	(junction
+		(at 259.08 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bff00126-8186-4ee0-94fd-60cf8d063511")
 	)
 	(junction
 		(at 266.7 129.54)
@@ -7941,10 +8253,16 @@
 		(uuid "ca57df7d-0740-4415-9c02-329c6da32bbe")
 	)
 	(junction
-		(at 66.04 33.02)
+		(at 73.66 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d3128e39-d8c7-4ea7-8f2b-70c2301ca808")
+	)
+	(junction
+		(at 241.3 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d60f9798-16e8-4592-8ff3-e7b4678b36c8")
 	)
 	(junction
 		(at 309.88 127)
@@ -7989,7 +8307,7 @@
 		(uuid "eca2be8b-844f-41fe-8386-3c8ac9ef0b4e")
 	)
 	(junction
-		(at 30.48 63.5)
+		(at 38.1 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ecb90341-80b4-4865-8415-e25cf87ae687")
@@ -8023,6 +8341,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f1fe5225-f8e6-46b6-8efd-c5d3a384b825")
+	)
+	(junction
+		(at 254 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f44c05c6-11f6-4cab-aac3-90fd93490e32")
+	)
+	(junction
+		(at 246.38 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f92cc390-50b7-478a-8179-b9a65084efff")
 	)
 	(junction
 		(at 152.4 226.06)
@@ -8066,6 +8396,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 213.36) (xy 215.9 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00fcb571-922e-4f7e-b3df-cb21e6ec3d45")
+	)
+	(wire
+		(pts
 			(xy 209.55 76.2) (xy 220.98 76.2)
 		)
 		(stroke
@@ -8073,6 +8413,16 @@
 			(type default)
 		)
 		(uuid "02555ce4-d401-48db-b14a-8a9a1352a7fd")
+	)
+	(wire
+		(pts
+			(xy 264.16 266.7) (xy 259.08 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0389350f-24dc-4cf3-b0ec-1d4ae876aa2d")
 	)
 	(wire
 		(pts
@@ -8196,7 +8546,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 63.5) (xy 30.48 63.5)
+			(xy 35.56 63.5) (xy 38.1 63.5)
 		)
 		(stroke
 			(width 0)
@@ -8213,6 +8563,16 @@
 			(type default)
 		)
 		(uuid "0eeb5b17-8278-4049-99c6-fee763952084")
+	)
+	(wire
+		(pts
+			(xy 233.68 241.3) (xy 246.38 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10212a14-8d79-4b0f-bb12-c8476b6d2611")
 	)
 	(wire
 		(pts
@@ -8246,7 +8606,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 60.96) (xy 30.48 60.96)
+			(xy 35.56 60.96) (xy 38.1 60.96)
 		)
 		(stroke
 			(width 0)
@@ -8343,6 +8703,26 @@
 			(type default)
 		)
 		(uuid "1aca3da2-e62d-4284-a916-c9399a3917c8")
+	)
+	(wire
+		(pts
+			(xy 259.08 228.6) (xy 246.38 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c99f02a-537b-4ff7-9f93-775ebfb62cc4")
+	)
+	(wire
+		(pts
+			(xy 228.6 213.36) (xy 228.6 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ca96fa5-99c0-4329-b20c-947387797ca9")
 	)
 	(wire
 		(pts
@@ -8486,6 +8866,36 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 248.92) (xy 241.3 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27d1116b-8039-4a59-b812-1bbc083584c3")
+	)
+	(wire
+		(pts
+			(xy 259.08 266.7) (xy 246.38 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2820f185-38ca-486f-b359-392753b8fa6b")
+	)
+	(wire
+		(pts
+			(xy 246.38 241.3) (xy 259.08 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2871e88f-3126-4853-abbe-ea6f7b965632")
+	)
+	(wire
+		(pts
 			(xy 345.44 86.36) (xy 345.44 88.9)
 		)
 		(stroke
@@ -8596,7 +9006,17 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 73.66) (xy 30.48 76.2)
+			(xy 228.6 223.52) (xy 228.6 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3567e532-2c54-4744-af0e-afecf6969789")
+	)
+	(wire
+		(pts
+			(xy 38.1 73.66) (xy 38.1 76.2)
 		)
 		(stroke
 			(width 0)
@@ -8613,6 +9033,16 @@
 			(type default)
 		)
 		(uuid "39a8ea7b-b6b8-48c3-8059-3e53e734566b")
+	)
+	(wire
+		(pts
+			(xy 246.38 228.6) (xy 233.68 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a10e5aa-026d-4a7f-b418-ab7162703cb0")
 	)
 	(wire
 		(pts
@@ -8666,7 +9096,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 35.56) (xy 68.58 33.02)
+			(xy 76.2 35.56) (xy 76.2 33.02)
 		)
 		(stroke
 			(width 0)
@@ -8693,6 +9123,16 @@
 			(type default)
 		)
 		(uuid "3fef4462-1fa7-4e0a-850f-d1f27be6c0a9")
+	)
+	(wire
+		(pts
+			(xy 228.6 236.22) (xy 228.6 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "404bbd48-c8d9-4bb1-9973-ab55727db00e")
 	)
 	(wire
 		(pts
@@ -8763,6 +9203,16 @@
 			(type default)
 		)
 		(uuid "44d988d1-8c20-448c-8f12-225353af2a72")
+	)
+	(wire
+		(pts
+			(xy 233.68 228.6) (xy 220.98 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44e3cdc5-8cd6-46c6-a13e-1307b5478a2e")
 	)
 	(wire
 		(pts
@@ -8986,6 +9436,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 254) (xy 233.68 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5808cb7d-d0f0-4430-bddb-4ace9723774d")
+	)
+	(wire
+		(pts
 			(xy 370.84 66.04) (xy 370.84 63.5)
 		)
 		(stroke
@@ -9166,7 +9626,17 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 35.56) (xy 66.04 33.02)
+			(xy 254 213.36) (xy 254 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66e77355-e2f9-48ab-944b-81f4f4a3fbb6")
+	)
+	(wire
+		(pts
+			(xy 73.66 35.56) (xy 73.66 33.02)
 		)
 		(stroke
 			(width 0)
@@ -9193,6 +9663,16 @@
 			(type default)
 		)
 		(uuid "6913d75b-b19c-4930-b34e-8400baf137d2")
+	)
+	(wire
+		(pts
+			(xy 228.6 248.92) (xy 228.6 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69961905-1031-4d01-9376-1193deaf43c3")
 	)
 	(wire
 		(pts
@@ -9226,7 +9706,17 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 63.5) (xy 30.48 66.04)
+			(xy 241.3 236.22) (xy 241.3 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ce16bb1-a596-4c02-bae2-28518965108b")
+	)
+	(wire
+		(pts
+			(xy 38.1 63.5) (xy 38.1 66.04)
 		)
 		(stroke
 			(width 0)
@@ -9336,7 +9826,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 58.42) (xy 30.48 60.96)
+			(xy 38.1 58.42) (xy 38.1 60.96)
 		)
 		(stroke
 			(width 0)
@@ -9426,6 +9916,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 254) (xy 259.08 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8627e32d-651a-4d34-bbb6-57069026d58b")
+	)
+	(wire
+		(pts
 			(xy 209.55 91.44) (xy 198.12 91.44)
 		)
 		(stroke
@@ -9446,7 +9946,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 63.5) (xy 48.26 63.5)
+			(xy 38.1 63.5) (xy 55.88 63.5)
 		)
 		(stroke
 			(width 0)
@@ -9546,6 +10046,16 @@
 	)
 	(wire
 		(pts
+			(xy 246.38 254) (xy 259.08 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f0392dd-7d05-4aec-b82a-e9f11d16e377")
+	)
+	(wire
+		(pts
 			(xy 297.18 43.18) (xy 313.69 43.18)
 		)
 		(stroke
@@ -9626,6 +10136,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 248.92) (xy 215.9 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96e62ea8-2968-4584-a90f-e745c47e1113")
+	)
+	(wire
+		(pts
 			(xy 212.09 43.18) (xy 229.87 43.18)
 		)
 		(stroke
@@ -9663,6 +10183,16 @@
 			(type default)
 		)
 		(uuid "9d72dae4-d01c-4fc0-ad7e-c5e1ca31b540")
+	)
+	(wire
+		(pts
+			(xy 264.16 241.3) (xy 259.08 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a00c6e04-5a96-4071-a2b9-70e5c464a985")
 	)
 	(wire
 		(pts
@@ -9716,7 +10246,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 33.02) (xy 66.04 33.02)
+			(xy 76.2 33.02) (xy 73.66 33.02)
 		)
 		(stroke
 			(width 0)
@@ -9773,6 +10303,26 @@
 			(type default)
 		)
 		(uuid "ae049acb-3e3c-4de3-bc95-725996c27ead")
+	)
+	(wire
+		(pts
+			(xy 241.3 223.52) (xy 241.3 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae67d807-7a82-436d-aa95-59302f4b9261")
+	)
+	(wire
+		(pts
+			(xy 246.38 254) (xy 233.68 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b00e3bee-11e8-447a-a9e4-70181e4bba00")
 	)
 	(wire
 		(pts
@@ -9853,6 +10403,16 @@
 			(type default)
 		)
 		(uuid "b843cf4e-0606-40e4-aba6-8c55ef7be106")
+	)
+	(wire
+		(pts
+			(xy 215.9 223.52) (xy 215.9 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b913534e-8c8b-4d62-ace5-3149e7f88db2")
 	)
 	(wire
 		(pts
@@ -9946,6 +10506,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 241.3) (xy 233.68 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3f56ab7-3567-42b3-86f9-f254f09a68f3")
+	)
+	(wire
+		(pts
 			(xy 229.87 43.18) (xy 229.87 45.72)
 		)
 		(stroke
@@ -9966,7 +10536,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 60.96) (xy 48.26 60.96)
+			(xy 38.1 60.96) (xy 55.88 60.96)
 		)
 		(stroke
 			(width 0)
@@ -9983,6 +10553,16 @@
 			(type default)
 		)
 		(uuid "c816998f-1c95-444a-a496-e4221999238c")
+	)
+	(wire
+		(pts
+			(xy 241.3 213.36) (xy 241.3 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8dc891e-09eb-4021-b61c-ba96914fccee")
 	)
 	(wire
 		(pts
@@ -10013,6 +10593,26 @@
 			(type default)
 		)
 		(uuid "cb3fbc00-a238-4efd-a00e-409ab03d41fd")
+	)
+	(wire
+		(pts
+			(xy 264.16 228.6) (xy 259.08 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb8034c5-0070-4561-8962-5ad1bc7e591f")
+	)
+	(wire
+		(pts
+			(xy 233.68 266.7) (xy 246.38 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc4952ac-c75f-4e56-9da9-9d841d803442")
 	)
 	(wire
 		(pts
@@ -10156,7 +10756,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 48.26) (xy 30.48 50.8)
+			(xy 38.1 48.26) (xy 38.1 50.8)
 		)
 		(stroke
 			(width 0)
@@ -10266,6 +10866,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 248.92) (xy 254 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8db309c-cb7b-4cf3-aa57-223d3c823dfc")
+	)
+	(wire
+		(pts
 			(xy 363.22 132.08) (xy 365.76 132.08)
 		)
 		(stroke
@@ -10326,6 +10936,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 266.7) (xy 233.68 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee6982de-e03c-4a30-990b-863a64cd7ea2")
+	)
+	(wire
+		(pts
 			(xy 152.4 127) (xy 154.94 127)
 		)
 		(stroke
@@ -10336,7 +10956,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 33.02) (xy 63.5 33.02)
+			(xy 73.66 33.02) (xy 71.12 33.02)
 		)
 		(stroke
 			(width 0)
@@ -10353,6 +10973,16 @@
 			(type default)
 		)
 		(uuid "ef6ce115-d558-4e71-87c2-2bd14fa02eb4")
+	)
+	(wire
+		(pts
+			(xy 215.9 236.22) (xy 215.9 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efc2d91d-0ebd-4cad-95ee-8968918b15c0")
 	)
 	(wire
 		(pts
@@ -10403,6 +11033,26 @@
 			(type default)
 		)
 		(uuid "f4022e45-51fd-48c5-8093-0a65b270355a")
+	)
+	(wire
+		(pts
+			(xy 254 223.52) (xy 254 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f411a5bd-07cc-4844-a4b0-0bb15272189b")
+	)
+	(wire
+		(pts
+			(xy 254 236.22) (xy 254 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7190f21-7ffd-49a2-9324-137132b32264")
 	)
 	(wire
 		(pts
@@ -10811,6 +11461,28 @@
 			)
 		)
 	)
+	(global_label "KEY_ROW3"
+		(shape input)
+		(at 264.16 254 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "08d76693-c45d-4722-b295-43d43dbd6bd4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 276.8818 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "HCMS_RESET"
 		(shape input)
 		(at 96.52 175.26 0)
@@ -10835,7 +11507,7 @@
 	)
 	(global_label "XL1"
 		(shape input)
-		(at 88.9 45.72 0)
+		(at 96.52 45.72 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10845,7 +11517,7 @@
 		)
 		(uuid "1c6b7683-a264-437d-8798-a9f4875a3330")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.3323 45.72 0)
+			(at 102.9523 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10877,6 +11549,28 @@
 			)
 		)
 	)
+	(global_label "KEY_ROW1"
+		(shape input)
+		(at 264.16 228.6 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2615da31-3413-4403-a8ad-8bd3da485a4f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 276.8818 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "5V_EN"
 		(shape input)
 		(at 299.72 63.5 180)
@@ -10895,6 +11589,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KEY_COL1"
+		(shape output)
+		(at 215.9 213.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3d5776c7-f988-49df-a2d6-fa5d3e9905ae")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 215.9 201.0615 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -10967,7 +11683,7 @@
 	)
 	(global_label "SDA"
 		(shape bidirectional)
-		(at 27.94 60.96 180)
+		(at 35.56 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10977,7 +11693,7 @@
 		)
 		(uuid "503f5bfb-8e34-44bc-a41c-4ded17248f47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 20.2754 60.96 0)
+			(at 27.8954 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11031,9 +11747,31 @@
 			)
 		)
 	)
+	(global_label "KEY_COL3"
+		(shape output)
+		(at 241.3 213.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8796ba3b-c775-4f40-9430-7e73af24e293")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 241.3 201.0615 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "XL2"
 		(shape input)
-		(at 88.9 48.26 0)
+		(at 96.52 48.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11043,7 +11781,7 @@
 		)
 		(uuid "8d5c00b0-6129-44e1-851a-525db52160b1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.3323 48.26 0)
+			(at 102.9523 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11141,9 +11879,31 @@
 			)
 		)
 	)
+	(global_label "KEY_ROW2"
+		(shape input)
+		(at 264.16 241.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b58eee34-8a47-4193-9f93-b86799d12696")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 276.8818 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "SCL"
 		(shape output)
-		(at 27.94 63.5 180)
+		(at 35.56 63.5 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11153,12 +11913,34 @@
 		)
 		(uuid "ba84cb96-21c8-4b9d-a7c1-29fdaa9d3bb0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 21.4472 63.5 0)
+			(at 29.0672 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KEY_COL2"
+		(shape output)
+		(at 228.6 213.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bdf3517f-4b15-4529-8d89-2c6b3ab8c5b0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 201.0615 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -11181,6 +11963,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KEY_ROW4"
+		(shape input)
+		(at 264.16 266.7 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ec0b1d5a-f220-4292-b555-b15f995b6e36")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 276.8818 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -11225,6 +12029,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KEY_COL4"
+		(shape output)
+		(at 254 213.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fb531556-ef2b-4cf6-9b4b-dc1c37d922df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 201.0615 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -11370,6 +12196,74 @@
 			(project ""
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 218.44 238.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "02fa6495-2e87-4b87-8afe-e1cf38856d2b")
+		(property "Reference" "SW5"
+			(at 218.44 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4"
+			(at 218.44 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 218.44 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "04ca85bc-ffc1-40e6-89cf-e84a04fcafc8")
+		)
+		(pin "2"
+			(uuid "846b1355-7848-47f3-9fd3-3e674f0b6ef4")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW5")
 					(unit 1)
 				)
 			)
@@ -11646,6 +12540,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 256.54 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0b65d0df-1f7b-40cc-b824-a83a30d6809d")
+		(property "Reference" "SW4"
+			(at 256.54 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "÷"
+			(at 256.54 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 256.54 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 256.54 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bdc399ea-ac29-44fd-9f71-cc0518fe7282")
+		)
+		(pin "2"
+			(uuid "728cfecf-217c-48bc-9ee2-10c8f01766d1")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 195.58 120.65 90)
 		(unit 1)
@@ -11715,7 +12677,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 30.48 48.26 0)
+		(at 38.1 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11724,7 +12686,7 @@
 		(fields_autoplaced yes)
 		(uuid "11eb7fb2-90d7-4f80-8157-a215a22faee0")
 		(property "Reference" "#PWR040"
-			(at 30.48 52.07 0)
+			(at 38.1 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11733,7 +12695,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 30.48 43.18 0)
+			(at 38.1 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11741,7 +12703,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 48.26 0)
+			(at 38.1 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11750,7 +12712,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 48.26 0)
+			(at 38.1 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11759,7 +12721,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 30.48 48.26 0)
+			(at 38.1 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11976,6 +12938,74 @@
 			(project ""
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 256.54 238.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1c58b717-7013-4ac6-85db-3968f0c47567")
+		(property "Reference" "SW8"
+			(at 256.54 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "×"
+			(at 256.54 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 256.54 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 256.54 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "623a718d-4e2b-40f4-8a45-53b9a1fac5ed")
+		)
+		(pin "2"
+			(uuid "3c227ef4-fe22-45f8-b107-de64c7bb4c0a")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW8")
 					(unit 1)
 				)
 			)
@@ -13255,6 +14285,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 231.14 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3d12fdab-bee6-471c-99a5-4d5ec11a3dc5")
+		(property "Reference" "SW2"
+			(at 231.14 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "8"
+			(at 231.14 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 231.14 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5f084863-b8ed-4c36-a8f1-6fb536af3d7c")
+		)
+		(pin "2"
+			(uuid "622f8686-cf3d-452d-b8b5-01cf124883cb")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 340.36 191.77 0)
 		(unit 1)
@@ -13734,7 +14832,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 30.48 76.2 180)
+		(at 38.1 76.2 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13743,7 +14841,7 @@
 		(fields_autoplaced yes)
 		(uuid "50f7f19d-a560-42e4-87e2-a8cd30225db7")
 		(property "Reference" "#PWR041"
-			(at 30.48 72.39 0)
+			(at 38.1 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13752,7 +14850,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 30.48 81.28 0)
+			(at 38.1 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13760,7 +14858,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 76.2 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13769,7 +14867,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 76.2 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13778,7 +14876,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 30.48 76.2 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13860,6 +14958,74 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 231.14 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "56dbf6cc-6f2d-43aa-b440-98b67d030936")
+		(property "Reference" "SW12"
+			(at 231.14 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "."
+			(at 231.14 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 231.14 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "759edb4e-2eac-495d-bb66-1d07ecaf8e3f")
+		)
+		(pin "2"
+			(uuid "94a81205-ef22-43f8-8283-e2b6ee74ce78")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW12")
 					(unit 1)
 				)
 			)
@@ -14081,7 +15247,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 69.85 0)
+		(at 38.1 69.85 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14090,7 +15256,7 @@
 		(fields_autoplaced yes)
 		(uuid "5bbb208f-73cb-49c2-b50d-5bfcf145019f")
 		(property "Reference" "R13"
-			(at 33.02 68.5799 0)
+			(at 40.64 68.5799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14099,7 +15265,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 33.02 71.1199 0)
+			(at 40.64 71.1199 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14108,7 +15274,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 28.702 69.85 90)
+			(at 36.322 69.85 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14117,7 +15283,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 30.48 69.85 0)
+			(at 38.1 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14126,7 +15292,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 30.48 69.85 0)
+			(at 38.1 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15471,6 +16637,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 243.84 238.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "810b841e-8a18-4987-84f1-08d4354bf608")
+		(property "Reference" "SW7"
+			(at 243.84 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "6"
+			(at 243.84 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 243.84 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 243.84 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a09656f4-85f6-4841-9c24-a552a6691bfd")
+		)
+		(pin "2"
+			(uuid "dfdc6c3a-9b24-4417-9cd7-853f7a7bf631")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 165.1 251.46 0)
 		(unit 1)
@@ -15607,6 +16841,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 218.44 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8332e35e-16b1-4f08-a91f-86262912c5a8")
+		(property "Reference" "SW9"
+			(at 218.44 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1"
+			(at 218.44 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 218.44 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7a6c7f86-ebe1-4086-8755-7870b142ee44")
+		)
+		(pin "2"
+			(uuid "1d6e4b2c-2506-40ed-b2a5-99a7b9ca20d3")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 154.94 63.5 270)
 		(unit 1)
@@ -15668,6 +16970,74 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 256.54 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "85969064-f65e-44f2-aeb5-09da6daad189")
+		(property "Reference" "SW16"
+			(at 256.54 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+"
+			(at 256.54 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 256.54 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 256.54 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ecae6a5a-6225-47aa-bc5f-f416ebd0ba8b")
+		)
+		(pin "2"
+			(uuid "95b77066-31a6-4640-8f67-0314c89d7c22")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW16")
 					(unit 1)
 				)
 			)
@@ -16363,6 +17733,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 243.84 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "93e658db-b43c-4b6c-b563-9cf6e2bd6fbc")
+		(property "Reference" "SW3"
+			(at 243.84 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "9"
+			(at 243.84 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 243.84 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 243.84 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "579976f1-6d3d-4484-9bf6-b15a2c425ea4")
+		)
+		(pin "2"
+			(uuid "acde49c4-1f80-4df4-a48d-b6cb18664e64")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 387.35 218.44 0)
 		(unit 1)
@@ -16858,7 +18296,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 68.58 127 0)
+		(at 76.2 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16867,7 +18305,7 @@
 		(fields_autoplaced yes)
 		(uuid "9e41a3fa-16e6-4162-8fe7-4ab18c0b01ff")
 		(property "Reference" "#PWR023"
-			(at 68.58 133.35 0)
+			(at 76.2 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16876,7 +18314,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 132.08 0)
+			(at 76.2 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16884,7 +18322,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 127 0)
+			(at 76.2 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16893,7 +18331,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 127 0)
+			(at 76.2 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16902,7 +18340,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 68.58 127 0)
+			(at 76.2 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17535,6 +18973,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 256.54 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "af99b519-529a-48cd-9e53-2e395dfed85c")
+		(property "Reference" "SW15"
+			(at 256.54 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "−"
+			(at 256.54 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 256.54 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 256.54 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac91df14-02dc-46da-bee4-08367781aa59")
+		)
+		(pin "2"
+			(uuid "1872bc94-ec2e-41ef-900c-0167e2caa763")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 229.87 48.26 0)
 		(unit 1)
@@ -17599,6 +19105,74 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 243.84 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b4c95403-f315-49b4-b30f-fa7b5d0c1dca")
+		(property "Reference" "SW14"
+			(at 243.84 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "="
+			(at 243.84 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 243.84 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 243.84 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ca4f50d4-2e47-4f6b-98f1-915d7dab98a9")
+		)
+		(pin "2"
+			(uuid "bc1f6826-6b2e-459f-810f-ea57f3546ccc")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW14")
 					(unit 1)
 				)
 			)
@@ -17674,7 +19248,7 @@
 	)
 	(symbol
 		(lib_id "RF_Module:MDBT50Q-P1MV2")
-		(at 68.58 81.28 0)
+		(at 76.2 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17683,7 +19257,7 @@
 		(fields_autoplaced yes)
 		(uuid "bb0723c8-26fd-4d9f-ac17-a1153f857d65")
 		(property "Reference" "U1"
-			(at 70.7233 127 0)
+			(at 78.3433 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17692,7 +19266,7 @@
 			)
 		)
 		(property "Value" "MDBT50Q-P1MV2"
-			(at 70.7233 129.54 0)
+			(at 78.3433 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17701,7 +19275,7 @@
 			)
 		)
 		(property "Footprint" "RF_Module:Raytac_MDBT50Q"
-			(at 68.58 86.36 0)
+			(at 76.2 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17710,7 +19284,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.raytac.com/download/index.php?index_id=43"
-			(at 68.58 86.36 0)
+			(at 76.2 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17719,7 +19293,7 @@
 			)
 		)
 		(property "Description" "Multiprotocol BLE/ANT/2.4 GHz/802.15.4 Cortex-M4F SoC, nRF52840 module"
-			(at 68.58 81.28 0)
+			(at 76.2 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18057,7 +19631,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 54.61 0)
+		(at 38.1 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -18066,7 +19640,7 @@
 		(fields_autoplaced yes)
 		(uuid "bfe5705f-0ab5-497a-acc7-10d8a7264dd3")
 		(property "Reference" "R12"
-			(at 33.02 53.3399 0)
+			(at 40.64 53.3399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18075,7 +19649,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 33.02 55.8799 0)
+			(at 40.64 55.8799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18084,7 +19658,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 28.702 54.61 90)
+			(at 36.322 54.61 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18093,7 +19667,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 30.48 54.61 0)
+			(at 38.1 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18102,7 +19676,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 30.48 54.61 0)
+			(at 38.1 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18528,6 +20102,74 @@
 			(project ""
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 231.14 238.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d32bf978-bea4-4456-b868-190c7002c00f")
+		(property "Reference" "SW6"
+			(at 231.14 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5"
+			(at 231.14 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 231.14 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9f969d62-f87f-4cc6-9fa0-92d39d08039f")
+		)
+		(pin "2"
+			(uuid "7011c92b-b230-4b18-aa5b-2a6a7973dffb")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW6")
 					(unit 1)
 				)
 			)
@@ -19046,6 +20688,210 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 231.14 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dcbbe021-1a2b-4a77-8b4d-4c3be516975a")
+		(property "Reference" "SW11"
+			(at 231.14 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2"
+			(at 231.14 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 231.14 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac192b4a-79fb-4a4c-b25e-ed82fbd002e0")
+		)
+		(pin "2"
+			(uuid "c5bdf333-07cf-4811-a2e3-abcc160a37db")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 218.44 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "de3bf9ae-7575-4533-af43-38528bf33fa7")
+		(property "Reference" "SW10"
+			(at 218.44 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 218.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 218.44 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "64527ec3-a61b-4904-b4d6-b2bcdac638db")
+		)
+		(pin "2"
+			(uuid "788538c7-4051-4122-beee-8c33080208b6")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 243.84 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "de721932-2492-469a-b04d-2843c69555ca")
+		(property "Reference" "SW13"
+			(at 243.84 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3"
+			(at 243.84 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 243.84 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 243.84 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c6ba4718-2dc0-41d4-b07d-500406421106")
+		)
+		(pin "2"
+			(uuid "d5ee4953-89ce-47b9-a6ec-e3e01fa462ac")
+		)
+		(instances
+			(project "DIGICRON"
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW13")
 					(unit 1)
 				)
 			)
@@ -20319,7 +22165,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 63.5 33.02 90)
+		(at 71.12 33.02 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20328,7 +22174,7 @@
 		(fields_autoplaced yes)
 		(uuid "fe3a2f80-74e8-47c0-bc90-6353117abc70")
 		(property "Reference" "#PWR039"
-			(at 67.31 33.02 0)
+			(at 74.93 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20337,7 +22183,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 59.69 33.0199 90)
+			(at 67.31 33.0199 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20346,7 +22192,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 33.02 0)
+			(at 71.12 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20355,7 +22201,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 33.02 0)
+			(at 71.12 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20364,7 +22210,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 63.5 33.02 0)
+			(at 71.12 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20379,6 +22225,74 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push_45deg")
+		(at 218.44 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ff2eae4c-82aa-42e6-9084-1f7031273f12")
+		(property "Reference" "SW1"
+			(at 218.44 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "7"
+			(at 218.44 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 218.44 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8a799a30-76b0-4350-a419-23d0c67e22eb")
+		)
+		(pin "2"
+			(uuid "ff67400b-1dc5-4d52-a2a9-ebfe075b0ded")
+		)
+		(instances
+			(project ""
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "SW1")
 					(unit 1)
 				)
 			)
