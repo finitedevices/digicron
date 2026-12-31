@@ -2583,6 +2583,205 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R_Photo"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 1.27 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Photo"
+				(at 1.27 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -6.35 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Photoresistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "resistor variable light sensitive opto LDR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*LDR* R?LDR*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "R_Photo_0_1"
+				(polyline
+					(pts
+						(xy -1.524 -0.762) (xy -4.064 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.762) (xy -2.286 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.762) (xy -1.524 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -2.286) (xy -4.064 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -2.286) (xy -2.286 -2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -2.286) (xy -1.524 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.016 2.54)
+					(end 1.016 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Photo_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:Thermistor_NTC"
 			(pin_numbers
 				(hide yes)
@@ -7153,6 +7352,18 @@
 		)
 		(uuid "0f84da3d-3d99-4aa7-8470-be1bee03214f")
 	)
+	(text "Ambient brightness sensor"
+		(exclude_from_sim no)
+		(at 248.158 154.178 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+				(thickness 0.3048)
+				(bold yes)
+			)
+		)
+		(uuid "12f6b80e-e857-4c33-9fb5-2422bb60a6d9")
+	)
 	(text "White LEDs to be used with V_{F} = 3.0 V at 3 mA"
 		(exclude_from_sim no)
 		(at 155.448 197.358 0)
@@ -7201,7 +7412,7 @@
 	)
 	(text "Differential drive"
 		(exclude_from_sim no)
-		(at 142.494 157.48 0)
+		(at 142.494 158.496 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7308,7 +7519,7 @@
 	)
 	(text "3.3 V power regulation"
 		(exclude_from_sim no)
-		(at 344.17 110.744 0)
+		(at 344.17 107.188 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -7330,9 +7541,19 @@
 		)
 		(uuid "a5501fb8-46d2-49aa-94f9-e5d6cef58ed5")
 	)
+	(text "To be placed far away from keypad LEDs"
+		(exclude_from_sim no)
+		(at 247.904 158.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "b77121db-7da5-4021-abcc-244eb53faf9c")
+	)
 	(text "Piezo buzzer"
 		(exclude_from_sim no)
-		(at 142.494 152.908 0)
+		(at 142.494 153.924 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -7379,7 +7600,7 @@
 	)
 	(text "Display"
 		(exclude_from_sim no)
-		(at 68.58 155.702 0)
+		(at 68.58 153.924 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -7654,6 +7875,12 @@
 		(uuid "98cca4d6-63a5-41ed-bb79-f7b9a10ebccc")
 	)
 	(junction
+		(at 251.46 175.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9e5dac97-c536-433a-8e1c-1bb36d782201")
+	)
+	(junction
 		(at 212.09 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7866,6 +8093,16 @@
 			(type default)
 		)
 		(uuid "04246fc8-05d3-4e12-ab62-22ffd9c1576d")
+	)
+	(wire
+		(pts
+			(xy 251.46 165.1) (xy 251.46 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04f2e10c-6e18-4353-8da2-a241d1cb158e")
 	)
 	(wire
 		(pts
@@ -8419,6 +8656,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 175.26) (xy 241.3 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d80dc9a-5e93-484f-8282-703ddadc6b27")
+	)
+	(wire
+		(pts
 			(xy 68.58 35.56) (xy 68.58 33.02)
 		)
 		(stroke
@@ -8666,6 +8913,16 @@
 			(type default)
 		)
 		(uuid "527f5ce3-f996-4e5c-a0c4-3bb6dcdc1276")
+	)
+	(wire
+		(pts
+			(xy 248.92 175.26) (xy 251.46 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52cc736e-0aaf-48c3-b117-ef3f40dca41f")
 	)
 	(wire
 		(pts
@@ -9036,6 +9293,16 @@
 			(type default)
 		)
 		(uuid "78b9e098-ea68-424f-a32c-53ca13194d23")
+	)
+	(wire
+		(pts
+			(xy 261.62 175.26) (xy 264.16 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78ebaf55-6e5b-4901-a94c-014a2be49be1")
 	)
 	(wire
 		(pts
@@ -9669,6 +9936,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 165.1) (xy 251.46 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c31d7186-16cb-4d03-ae4f-c05036fba420")
+	)
+	(wire
+		(pts
 			(xy 229.87 43.18) (xy 229.87 45.72)
 		)
 		(stroke
@@ -9846,6 +10123,16 @@
 			(type default)
 		)
 		(uuid "d7b5e94a-4ac9-4223-968e-6aad619b4033")
+	)
+	(wire
+		(pts
+			(xy 251.46 175.26) (xy 254 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9e600ab-0762-489e-acfa-a350efb16119")
 	)
 	(wire
 		(pts
@@ -10568,6 +10855,28 @@
 			)
 		)
 	)
+	(global_label "LDR_OUT"
+		(shape output)
+		(at 254 165.1 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "20bde105-aeff-4f36-83cc-7f3cd505510f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 265.1495 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "5V_EN"
 		(shape input)
 		(at 299.72 63.5 180)
@@ -10657,7 +10966,7 @@
 		)
 	)
 	(global_label "SDA"
-		(shape input)
+		(shape bidirectional)
 		(at 27.94 60.96 180)
 		(fields_autoplaced yes)
 		(effects
@@ -10668,7 +10977,7 @@
 		)
 		(uuid "503f5bfb-8e34-44bc-a41c-4ded17248f47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 21.3867 60.96 0)
+			(at 20.2754 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10691,6 +11000,28 @@
 		(uuid "53f74360-5b9e-454a-b82f-45235a8f1793")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 170.5814 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LDR_VREF"
+		(shape input)
+		(at 238.76 175.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "69254db5-7b0b-48cb-b680-b4972d693bec")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 226.6429 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10811,7 +11142,7 @@
 		)
 	)
 	(global_label "SCL"
-		(shape input)
+		(shape output)
 		(at 27.94 63.5 180)
 		(fields_autoplaced yes)
 		(effects
@@ -11578,6 +11909,73 @@
 			(project "DIGICRON"
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 264.16 175.26 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1bb9cc19-7c68-4e86-9dd6-a9c3c13a0945")
+		(property "Reference" "#PWR046"
+			(at 270.51 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 267.97 175.2599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 264.16 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f314cc03-1a15-415e-91b8-437871aab633")
+		)
+		(instances
+			(project ""
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -15691,6 +16089,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 257.81 175.26 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8cf48e3d-ac09-43eb-90ff-a9e86c595f41")
+		(property "Reference" "R24"
+			(at 257.81 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22k"
+			(at 257.81 171.45 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 257.81 177.038 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 257.81 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 257.81 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "82cd53e4-ae42-4dd0-841d-ea56c604e201")
+		)
+		(pin "2"
+			(uuid "f4c31111-9ddf-4db8-8e37-2fb4838353fc")
+		)
+		(instances
+			(project ""
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 290.83 43.18 90)
 		(unit 1)
@@ -18915,6 +19381,75 @@
 			(project ""
 				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Photo")
+		(at 245.11 175.26 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ea7dce14-266f-4f80-b151-c13d82b10b7e")
+		(property "Reference" "R23"
+			(at 245.11 166.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LDR"
+			(at 245.11 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 176.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Photoresistor"
+			(at 245.11 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e9fa382e-38fd-4c23-8f91-27c1e3f08152")
+		)
+		(pin "2"
+			(uuid "22e7ec91-1ae9-4788-ba0a-69bc6b2f85bb")
+		)
+		(instances
+			(project ""
+				(path "/bb7c2d9f-900e-4d3d-84e9-634fb600bfb3"
+					(reference "R23")
 					(unit 1)
 				)
 			)
