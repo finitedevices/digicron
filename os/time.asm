@@ -45,9 +45,9 @@ DATE_WO_SUNDAY
 ; OUTPUT:	None
 ;		A = Trashed
 time_init
-	lda	#$20			; Store 2026 as BCD in year (MSB first)
+	lda	#$20			; Store 2027 as BCD in year (MSB first)
 	sta	CT_DATE_YEAR + 1
-	lda	#$26
+	lda	#$27
 	sta	CT_DATE_YEAR
 
 	lda	#$01
