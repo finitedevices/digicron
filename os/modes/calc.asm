@@ -1206,5 +1206,8 @@ calc_entrymenu
 	bcs	.done			; If cancelled then early exit
 	sta	CALC_ENTRY		; Set mode to selected option
 
+	lda	#1			; Mark system state as changed
+	sta	STATE_CHANGED
+
 .done
 	rts

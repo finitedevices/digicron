@@ -8,8 +8,8 @@
 
     uint8_t simulator_data[display::DATA_SIZE];
 
-    EM_JS(void, send_display_data_to_simulator, (uint8_t* dataPtr, uint32_t size), {
-        renderDisplayData(new Uint8ClampedArray(HEAPU8.buffer.slice(dataPtr), 0, size));
+    EM_JS(void, send_display_data_to_simulator, (uint8_t* data, uint32_t size), {
+        renderDisplayData(new Uint8ClampedArray(HEAPU8.buffer.slice(data), 0, size));
     });
 #endif
 

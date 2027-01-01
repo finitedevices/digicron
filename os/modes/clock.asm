@@ -13,6 +13,8 @@ CLOCK_INFO
 ; INPUT:	None
 ; OUTPUT:	Not a subroutine
 clock_main
+	jsr	state_save		; Save system state if changed
+
 	lda	#<CT_TIME
 	sta	GP0
 	lda	#>CT_TIME
@@ -53,14 +55,21 @@ clock_main
 
 	lda	#TIME_EDM_HHMMSS	; Edit as HH:MM:SS
 	jsr	time_edit
-	bcs	.cancelled
+	bcs	.exit_set_time
 
 	jsr	alarm_ackall		; Acknowledge all past alarms
+
+	lda	TIME_FORMAT		; Check if user has changed time format
+	cmp	TIME_DSP_FORMAT
+	beq	.exit_set_time		; If no change then no need to update
+
+	lda	#1			; Mark system state as changed
+	sta	STATE_CHANGED
 
 	lda	TIME_DSP_FORMAT		; Get user-selected time format
 	sta	TIME_FORMAT		; Save as user-configured time format
 
-.cancelled
+.exit_set_time
 	jmp	clock_main
 
 .go_to_date

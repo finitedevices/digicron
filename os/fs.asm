@@ -73,6 +73,9 @@ FILE_S_CONTINUE	= $04			; Clear if file continues in another blk
 FLASH_C_WRITE	= $01			; Write bytes from FLASH_OUT
 FLASH_C_ERASE	= $02			; Erase block at FLASH_BLKIDX
 
+; System file types (for files with FILE_H_AUTHOR = $0000)
+SYSFT_STATE	= $01			; System state file
+
 !zone	flash_fwdout
 ; Advance the flash block pointer forward by 4 bytes.
 ; INPUT:	None
@@ -87,7 +90,7 @@ flash_fwdout
 
 	lda	FLASH_BLKPTR + 1	; Add carried result into MSB
 	adc	#0
-	sta	FLASH_BLKPTR
+	sta	FLASH_BLKPTR + 1
 
 	rts
 
@@ -105,7 +108,7 @@ flash_fwdwindow
 
 	lda	FLASH_BLKPTR + 1	; Add carried result into MSB
 	adc	#0
-	sta	FLASH_BLKPTR
+	sta	FLASH_BLKPTR + 1
 
 	rts
 
@@ -534,6 +537,11 @@ file_findfree
 ;		GP1 = Type of file to create
 ;		GP2 = Author ID of mode the file is originating from
 ; OUTPUT:	C = Set if unable to create new file entry
+;		FLASH_BLKPTR = Pointer to location in block where new file entry
+;		has been created (if created)
+;		FLASH_BLKIDX = Index of block where new file entry has been
+;		created (if created)
+;		A, GP0, GP1, FLASH_OUT = Trashed
 file_newentry
 	php				; Save continuation flag to stack
 
@@ -610,6 +618,11 @@ file_newentry
 	lda	#FLASH_C_WRITE		; Write bytes 0-3 to header
 	sta	FLASH_COMMAND
 
+	lda	FLASH_BLKPTR		; Save block pointer to stack
+	pha
+	lda	FLASH_BLKPTR + 1
+	pha
+
 	jsr	flash_fwdout		; Advance block pointer by 4 bytes
 
 	lda	GP1			; Store file type in header
@@ -634,7 +647,10 @@ file_newentry
 	lda	#FLASH_C_WRITE		; Write bytes 4-7 to header
 	sta	FLASH_COMMAND
 
-	jsr	flash_fwdout		; Advance block pointer by 4 bytes
+	pla				; Restore block pointer from stack
+	sta	FLASH_BLKPTR + 1
+	pla
+	sta	FLASH_BLKPTR
 
 	clc
 	rts
@@ -686,10 +702,10 @@ file_checksum
 	cpy	#16			; Repeat for 16 bytes
 	bcc	.window_loop
 
-	lda	GP0			; If size still > 0 then advance window
-	beq	.done			; by 16 bytes
-
-	dec	GP0			; Decrement size by 1 (16 bytes)
+	lda	GP0			; Get current size
+	dec				; Decrement by 1 (16 bytes)
+	beq	.done			; If nonzero then continue counting
+	sta	GP0
 
 	jsr	flash_fwdwindow		; Advance block pointer by 16 bytes
 
@@ -712,6 +728,7 @@ file_checksum
 ;		file entry to commit
 ;		FLASH_BLKIDX = Index of block where file entry to commit resides
 ; OUTPUT:	None
+;		A, Y, GP0, GP1, FLASH_BLKPTR, FLASH_OUT = Trashed
 file_commit
 	lda	FLASH_BLKPTR		; Save current block pointer to stack
 	pha
@@ -754,6 +771,32 @@ file_commit
 	sta	FLASH_OUT + 3
 
 	lda	#FLASH_C_WRITE		; Write bytes 4-7 to header
+	sta	FLASH_COMMAND
+
+	rts
+
+!zone	file_delentry
+; Delete the specified file entry by marking the file entry as no longer current
+; in its states bit field.
+; INPUT:	FLASH_BLKPTR = Pointer to location in block at the start of the
+;		file entry to delete
+;		FLASH_BLKIDX = Index of block where file entry to delete resides
+; OUTPUT:	None
+;		A = Trashed
+file_delentry
+	lda	FLASH_WINDOW		; Copy magic number
+	sta	FLASH_OUT
+
+	lda	FLASH_WINDOW + 1	; Copy states bit field
+	and	#!FILE_S_CURRENT	; Clear current bit in states bit field
+	sta	FLASH_OUT + 1
+
+	lda	FLASH_WINDOW + 2	; Copy author ID
+	sta	FLASH_OUT + 2
+	lda	FLASH_WINDOW + 3
+	sta	FLASH_OUT + 3
+
+	lda	#FLASH_C_WRITE		; Write bytes 0-3 to header
 	sta	FLASH_COMMAND
 
 	rts

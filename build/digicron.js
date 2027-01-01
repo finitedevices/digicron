@@ -2963,7 +2963,8 @@ function checkIncomingModuleAPI() {
   ignoredModuleProp('onFree');
   ignoredModuleProp('onSbrkGrow');
 }
-function send_display_data_to_simulator(dataPtr,size) { renderDisplayData(new Uint8ClampedArray(HEAPU8.buffer.slice(dataPtr), 0, size)); }
+function send_display_data_to_simulator(data,size) { renderDisplayData(new Uint8ClampedArray(HEAPU8.buffer.slice(data), 0, size)); }
+function send_flash_data_changes(data,size) { updateFlashData(new Uint8ClampedArray(HEAPU8.buffer.slice(data), 0, size)); }
 
 // Imports from the Wasm binary.
 var ___getTypeName = makeInvalidEarlyAccess('___getTypeName');
@@ -3118,7 +3119,9 @@ var wasmImports = {
   /** @export */
   fd_write: _fd_write,
   /** @export */
-  send_display_data_to_simulator
+  send_display_data_to_simulator,
+  /** @export */
+  send_flash_data_changes
 };
 
 

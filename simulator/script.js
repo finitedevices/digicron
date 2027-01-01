@@ -65,6 +65,29 @@ function renderDisplayData(data) {
     });
 }
 
+function updateFlashData(data) {
+    console.log(data);
+
+    for (var i = 0; i < 16 * 16; i += 16) {
+        var hex = "";
+        var ascii = "";
+
+        for (var j = 0; j < 16; j++) {
+            var c = data[i + j];
+
+            hex += `${c.toString(16).padStart(2, "0")} `;
+
+            if (c >= 0x20 && c <= 0x7E) {
+                ascii += String.fromCharCode(c);
+            } else {
+                ascii += ".";
+            }
+        }
+
+        console.log(`${i.toString(16).padStart(4, "0")}: ${hex} ${ascii}`);
+    }
+}
+
 Module.onRuntimeInitialized = function() {
     console.log("Runtime initialised");
 

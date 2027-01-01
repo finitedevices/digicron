@@ -54,7 +54,14 @@ inline bool address_in_range(uint32_t addr) {
         return flash_nrf5x_erase(FLASH_START + addr);
     }
 #else
+    #include <emscripten.h>
+    #include <emscripten/bind.h>
+
     uint8_t* flash_data = nullptr;
+
+    EM_JS(void, send_flash_data_changes, (uint8_t* data, uint32_t size), {
+        updateFlashData(new Uint8ClampedArray(HEAPU8.buffer.slice(data), 0, size));
+    });
 
     bool ensure_flash() {
         if (flash_data) {
@@ -70,6 +77,20 @@ inline bool address_in_range(uint32_t addr) {
         memset(flash_data, 0xFF, FLASH_BLOCK_SIZE * FLASH_BLOCK_COUNT);
 
         return true;
+    }
+
+    void set_flash(uint8_t* data, size_t length) {
+        if (length > FLASH_BLOCK_SIZE * FLASH_BLOCK_COUNT) {
+            length = FLASH_BLOCK_SIZE * FLASH_BLOCK_COUNT;
+        }
+
+        for (size_t i = 0; i < length; i++) {
+            flash_data[i] = data[i];
+        }
+    }
+
+    EMSCRIPTEN_BINDINGS(dc_flash) {
+        emscripten::function("flash_set", set_flash, emscripten::allow_raw_pointers());
     }
 
     void flash::init() {
@@ -108,6 +129,8 @@ inline bool address_in_range(uint32_t addr) {
             flash_data[addr + i] &= data[i];
         }
 
+        send_flash_data_changes(flash_data, FLASH_BLOCK_SIZE * FLASH_BLOCK_COUNT);
+
         return true;
     }
 
@@ -125,6 +148,8 @@ inline bool address_in_range(uint32_t addr) {
             0xFF,
             FLASH_BLOCK_SIZE
         );
+
+        send_flash_data_changes(flash_data, FLASH_BLOCK_SIZE * FLASH_BLOCK_COUNT);
 
         return true;
     }

@@ -1695,6 +1695,9 @@ date_edit
 ; OUTPUT:	None
 ;		A = Trashed
 date_chwkdyorder
+	lda	#1			; Mark system state as changed
+	sta	STATE_CHANGED
+
 	lda	DATE_WKDYORDER		; Get LSB of current order
 	cmp	#<DATE_WO_MONDAY	; If != Monday order LSB
 	bne	.not_currently_mon	; Set to Monday

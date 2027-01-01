@@ -18,6 +18,8 @@ boot
 	jsr	stopw_reset
 	jsr	timer_init
 
+	jsr	state_load		; Load system state from flash storage
+
 	cli				; Enable interrupts
 
 	lda	#0			; Set current mode to first (clock)
@@ -29,6 +31,7 @@ boot
 !source "os/input.asm"
 !source "os/gfx.asm"
 !source "os/fs.asm"
+!source "os/state.asm"
 !source "os/float.asm"
 !source "os/fio.asm"
 !source "os/prog.asm"

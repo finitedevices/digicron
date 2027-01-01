@@ -190,6 +190,11 @@ STOPW_UPDATED	= $7024
 ; SIZE:		$01
 STOPW_ACTIVE	= $7026
 
+; Whether the system state has been changed but not saved yet
+; RANGE:	$7030 - $7030
+; SIZE:		$01
+STATE_CHANGED	= $7030
+
 ; Array of alarm states
 ; RANGE:	$7040 - $705F
 ; SIZE:		$20
