@@ -410,6 +410,62 @@ file_nextentry
 	sec
 	rts
 
+!zone	file_next
+; Go to the next file entry that is for the start of a current and committed
+; file. If attempting to find the first matching file entry (in that there is no
+; previous file entry to start finding the next entry from), then set
+; FLASH_BLKPTR to $0000 and FLASH_BLKIDX to $00.
+; INPUT:	FLASH_BLKPTR = Pointer to current file entry location in block
+;		FLASH_BLKIDX = Index of block containing current file entry
+; OUTPUT:	C = Set if no file exists
+;		FLASH_BLKPTR = Pointer to location in block where next file
+;		has been found (if found)
+;		FLASH_BLKIDX = Index of block where next file has been found (if
+;		found)
+;		A, X, GP0 = Trashed
+file_next
+	lda	FLASH_BLKPTR		; Check if block pointer is past header
+	ora	FLASH_BLKPTR + 1
+	bne	.find_loop		; If not (set to zero) then find first
+
+	ldx	#BLOCK_P_ANY		; Find the first valid block matching
+	jsr	block_findvalid		; any purpose
+
+	bra	.check_entry		; Check if can return first entry
+
+.find_loop
+	jsr	file_nextentry		; Get next file entry in current block
+	bcs	.next_block
+
+.check_entry
+	lda	FLASH_WINDOW + FILE_H_MAGIC
+	cmp	#'F'			; If file entry is not start of file
+	bne	.find_loop		; Then go to next file entry
+
+	lda	FLASH_WINDOW + FILE_H_STATES
+	and	#FILE_S_CURRENT | FILE_S_COMMIT
+	cmp	#FILE_S_CURRENT		; If not current or not committed
+	bne	.find_loop		; Then go to next file entry
+
+	clc
+	rts
+
+.next_block
+	lda	FLASH_BLKIDX		; Get current block index
+	inc				; Increment index
+	cmp	#BLOCK_COUNT		; If incremented index >= block count
+	bcs	.not_found		; Then report not found
+	sta	FLASH_BLKIDX		; Store back into current index
+
+	jsr	block_isvalid		; Check if block is valid
+	bcc	.next_block		; If not then go to next block
+
+	bra	.find_loop
+
+.not_found
+	sec
+	rts
+
 !zone	file_findfree
 ; Find free block space where a new file entry of a specified size can be
 ; created. If there is no current free space large enough to admit the file
